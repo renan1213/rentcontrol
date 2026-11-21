@@ -1,0 +1,133 @@
+# RentControl
+
+Aplicação web para gestão de aluguéis construída com Next.js (App Router), React, TypeScript e Tailwind CSS, com autenticação e dados via Supabase.
+
+A interface segue a identidade **Executive Premium**: navy `#070F18`, dourado `#81663B` e superfícies claras `#F9F9F9`, com contraste AA. A navegação é **horizontal, no header**.
+
+## Pré-requisitos
+
+- Node.js (LTS recomendado)
+- npm
+
+## Configuração local
+
+1. Instale as dependências no diretório do projeto:
+
+   ```bash
+   npm.cmd install
+   ```
+
+   > No Windows/PowerShell, prefira `npm.cmd` (evita bloqueios de execução do `npm.ps1`).
+
+2. Crie um arquivo `.env.local` a partir de `.env.example` e preencha as variáveis de ambiente:
+
+   ```bash
+   copy .env.example .env.local
+   ```
+
+   - `NEXT_PUBLIC_SUPABASE_URL`
+   - `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`
+   - `NEXT_PUBLIC_APP_URL`
+
+   `NEXT_PUBLIC_APP_URL` é **obrigatória**: é a única origem confiável usada para montar o link de confirmação de e-mail no cadastro. No desenvolvimento, use `http://localhost:3000`; em produção, use `https`. Sem essa variável, o cadastro retorna uma mensagem de erro amigável em vez de concluir.
+
+   Não versione segredos reais. Arquivos `.env` e `.env*.local` já estão ignorados pelo Git.
+
+## Scripts disponíveis
+
+- `npm.cmd run dev` — inicia o servidor de desenvolvimento
+- `npm.cmd run lint` — executa a verificação de lint (ESLint)
+- `npm.cmd run build` — gera o build de produção
+- `npm.cmd run start` — inicia o servidor com o build de produção
+
+## Desenvolvimento
+
+Após iniciar o servidor:
+
+```bash
+npm.cmd run dev
+```
+
+Acesse [http://localhost:3000](http://localhost:3000).
+
+## Autenticação e cadastro público
+
+A aplicação usa Supabase Auth (`@supabase/ssr`):
+
+- **Cadastro público** (`/cadastro`): nome, e-mail, telefone (opcional), senha, confirmação de senha e aceite dos termos. A confirmação da conta é feita por e-mail via Supabase Auth, com link montado a partir de `NEXT_PUBLIC_APP_URL`.
+- **Termos e privacidade**: páginas `/termos` e `/privacidade`, com texto **provisório** identificado como tal no próprio conteúdo.
+- **Login** com e-mail e senha (`/login`).
+- **Recuperação e redefinição de senha** (`/recuperar-senha`, `/auth/callback` → `/redefinir-senha`).
+- **Logout** a partir da área interna.
+- **Proteção de páginas internas** com redirecionamento para login quando não autenticado.
+- **Sessão persistente** com atualização/refresh de cookies no fluxo do Next.js.
+- **Redirecionamento pós-login** para o destino interno solicitado (quando seguro) ou para `/dashboard`.
+
+O formulário de cadastro **nunca aceita `role`**. Novos perfis herdam `role='admin'` a partir do banco (default da coluna), mas nenhuma autorização no código brancha nesse valor — o isolamento de dados entre usuários é feito por **RLS** no Supabase.
+
+> Observação: no projeto Supabase, as URLs de redirecionamento permitidas precisam incluir o callback da aplicação (por exemplo, `http://localhost:3000/auth/callback` e o domínio de produção correspondente) para que as confirmações e fluxos de senha funcionem corretamente. O domínio de produção não está fixado nesta documentação.
+
+## Navegação e módulos implementados
+
+A navegação horizontal do header (`src/lib/navigation.ts`) dá acesso aos módulos abaixo, todos com dados reais do Supabase:
+
+- **Dashboard** (`/dashboard`)
+- **Imóveis** (`/imoveis`), **Proprietários** (`/proprietarios`), **Inquilinos** (`/inquilinos`) e **Contratos** (`/contratos`): cadastros-base com listagem, busca/filtro e operações de criação, detalhe, edição e exclusão.
+- **Cobranças** (`/cobrancas`): geração por competência, registro manual de pagamentos e detalhe com saldo/status calculados dinamicamente pela visão `rent_charges_with_status`.
+- **Pagamentos** (`/pagamentos`): leitura dos pagamentos por período (`loadPayments`).
+- **Receitas** (`/receitas`) e **Despesas** (`/despesas`): lançamentos financeiros do modelo real.
+- **Relatórios** (`/relatorios`): filtros e exportação CSV via `/relatorios/exportar`.
+- **Configurações** (`/configuracoes`): conta, perfil, PIX e template — restritos às colunas reais de `settings`. As preferências de interface ficam no navegador.
+
+Não há dados fictícios: os módulos leem e escrevem no modelo real do Supabase, respeitando o modelo e as restrições/RLS.
+
+### Cobranças e pagamentos manuais
+
+- **Geração por competência** (`/cobrancas`): selecione o mês (`AAAA-MM`) e o sistema cria as cobranças faltantes para contratos ativos vigentes, sem duplicar as já existentes (proteção por restrição única). O vencimento é calculado pelo dia de vencimento do contrato, ajustado ao último dia do mês quando necessário.
+- **Registro manual de pagamentos** (detalhe da cobrança): informe valor, data, método (PIX, Dinheiro, Transferência, Outras) e, opcionalmente, observações. O servidor valida o valor contra o saldo e os totais/status são recalculados dinamicamente.
+
+**Não há** Open Finance, APIs bancárias ou pagas, conciliação automática, mensalidades, cobrança recorrente nem PIX automático. Todos os pagamentos são registrados manualmente pelo usuário autenticado.
+
+### Dashboard
+
+O dashboard sauda o usuário pelo `full_name` real de `profiles` e apresenta KPIs e gráficos com filtro de período, sobre o hero `public/images/dashboard-hero.png`.
+
+A leitura é resiliente: se um indicador individual falhar, ele exibe **"Indicador indisponível"** sem zerar ou derrubar os demais. Dado vazio é tratado como estado vazio, não como erro. Detalhes técnicos de falhas ficam apenas no log estruturado do servidor, não na interface.
+
+## Banco de dados e migrations
+
+As 7 migrations em `supabase/migrations/` (`0001`–`0007`) **já foram aplicadas manualmente pelo usuário no Supabase**, fora da aplicação, com documentação em `docs/database-migrations-t3.md`.
+
+A aplicação não executa SQL remoto, não reaplica migrations e não alterou schema nem RLS. Nenhuma data, ordem de execução ou detalhe operacional dessa aplicação é registrado aqui — essas informações não estão disponíveis no projeto.
+
+## Estrutura principal
+
+- `src/app/` — rotas e layouts (App Router), incluindo os grupos `(app)` e `(auth)`
+- `src/app/(app)/` — dashboard e módulos protegidos (imóveis, proprietários, inquilinos, contratos, cobranças, pagamentos, receitas, despesas, relatórios e configurações)
+- `src/app/(auth)/` — cadastro, login, recuperação/redefinição de senha, termos e privacidade
+- `src/app/globals.css` — tema global e tokens de estilo (Executive Premium)
+- `src/components/layout/` — shell da aplicação (`app-shell.tsx` e `header.tsx`, com a navegação horizontal)
+- `src/components/domain/` — componentes compartilhados dos cadastros (ex.: cabeçalho e badge de status)
+- `src/lib/navigation.ts` — definição dos grupos e itens de navegação
+- `src/lib/supabase/` — clientes Supabase (browser/server) e utilitários de sessão
+- `src/lib/auth/` — utilitários de autenticação (ex.: sanitização de redirecionamento)
+- `src/lib/domain/` — tipos e rótulos de domínio (status/labels)
+- `src/lib/format/` — formatação/utilitários pt-BR (moeda, datas, texto)
+- `src/proxy.ts` — atualização de sessão/cookies e proteção/redirecionamento de rotas
+- `public/images/dashboard-hero.png` — imagem de destaque do dashboard
+- `.env.example` — modelo de variáveis de ambiente (placeholders, sem segredos)
+
+## Validação
+
+A validação final foi executada com sucesso:
+
+- `tsc --noEmit`
+- `eslint .`
+- `next build` — 40 páginas geradas
+
+## Observações
+
+- Interface em pt-BR, com identidade Executive Premium e contraste AA.
+- Os termos e a privacidade estão em texto provisório, sinalizado no próprio conteúdo.
+- As integrações bancárias/Open Finance/PIX automatizado/WhatsApp, conciliação automática e cobrança recorrente automática não fazem parte deste estado do produto.
+- Histórico de alterações e versões está em `changelog.md`.

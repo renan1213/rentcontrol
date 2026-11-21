@@ -1,0 +1,57 @@
+"use client";
+
+import type { JSX } from "react";
+
+import { useActionState } from "react";
+
+import type { OwnerFormState } from "@/app/(app)/proprietarios/actions";
+import type { PropertyOwnerRow } from "@/lib/domain/types";
+
+import { SubmitButton } from "@/components/ui/submit-button";
+
+type OwnerFormProps = {
+  action: (state: OwnerFormState, formData: FormData) => Promise<OwnerFormState>;
+  initialData?: PropertyOwnerRow | null;
+  submitLabel: string;
+};
+
+const initialState: OwnerFormState = { error: null };
+
+export function OwnerForm({ action, initialData, submitLabel }: OwnerFormProps): JSX.Element {
+  const [state, formAction] = useActionState(action, initialState);
+  return (
+    <form action={formAction} className="card space-y-5 p-5 sm:p-6">
+      <div className="grid gap-4 sm:grid-cols-2">
+        <div className="sm:col-span-2">
+          <label htmlFor="full_name" className="label">Nome completo *</label>
+          <input id="full_name" name="full_name" required maxLength={200} defaultValue={initialData?.full_name ?? ""} className="input" placeholder="Nome do proprietário" />
+        </div>
+        <div>
+          <label htmlFor="document" className="label">Documento (CPF/CNPJ)</label>
+          <input id="document" name="document" maxLength={30} defaultValue={initialData?.document ?? ""} className="input" placeholder="000.000.000-00" />
+        </div>
+        <div>
+          <label htmlFor="is_active" className="label">Situação</label>
+          <select id="is_active" name="is_active" defaultValue={initialData && !initialData.is_active ? "inactive" : "active"} className="input">
+            <option value="active">Ativo</option>
+            <option value="inactive">Inativo</option>
+          </select>
+        </div>
+        <div>
+          <label htmlFor="email" className="label">E-mail</label>
+          <input id="email" name="email" type="email" defaultValue={initialData?.email ?? ""} className="input" placeholder="proprietario@email.com" />
+        </div>
+        <div>
+          <label htmlFor="phone" className="label">Telefone / WhatsApp</label>
+          <input id="phone" name="phone" maxLength={30} defaultValue={initialData?.phone ?? ""} className="input" placeholder="(11) 99999-9999" />
+        </div>
+        <div className="sm:col-span-2">
+          <label htmlFor="notes" className="label">Observações</label>
+          <textarea id="notes" name="notes" rows={4} maxLength={2000} defaultValue={initialData?.notes ?? ""} className="input" placeholder="Informações adicionais" />
+        </div>
+      </div>
+      {state.error ? <p className="alert alert-error" role="alert">{state.error}</p> : null}
+      <SubmitButton pendingLabel="Salvando..." className="btn btn-primary btn-lg">{submitLabel}</SubmitButton>
+    </form>
+  );
+}
