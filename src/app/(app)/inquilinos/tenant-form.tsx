@@ -109,6 +109,16 @@ export function TenantForm({ action, initialData, submitLabel }: TenantFormProps
           />
         </div>
 
+        <div className="sm:col-span-2 border-t border-border pt-4">
+          <h3 className="text-sm font-semibold">Dados para o contrato de locação</h3>
+          <p className="mt-1 text-xs text-muted">Informações complementares do locatário usadas no documento automático.</p>
+        </div>
+        {([['rg','RG'],['nationality','Nacionalidade'],['marital_status','Estado civil'],['profession','Profissão'],['birth_date','Data de nascimento'],['birthplace','Naturalidade'],['address','Endereço residencial']] as const).map(([key,label]) => (
+          <div key={key} className={key === 'address' ? 'sm:col-span-2' : ''}>
+            <label htmlFor={`tenant_${key}`} className="label">{label}</label>
+            <input id={`tenant_${key}`} name={`document_${key}`} type={key === 'birth_date' ? 'date' : 'text'} defaultValue={initialData?.document_data?.[key] ?? ''} className="input" />
+          </div>
+        ))}
         <div className="space-y-1.5 sm:col-span-2">
           <label htmlFor="notes" className="block text-sm font-medium text-foreground">
             Observações

@@ -45,6 +45,16 @@ export function OwnerForm({ action, initialData, submitLabel }: OwnerFormProps):
           <label htmlFor="phone" className="label">Telefone / WhatsApp</label>
           <input id="phone" name="phone" maxLength={30} defaultValue={initialData?.phone ?? ""} className="input" placeholder="(11) 99999-9999" />
         </div>
+        <div className="sm:col-span-2 border-t border-border pt-4">
+          <h3 className="text-sm font-semibold">Dados para o contrato de locação</h3>
+          <p className="mt-1 text-xs text-muted">Informações complementares do locador usadas no documento automático.</p>
+        </div>
+        {([['rg','RG'],['nationality','Nacionalidade'],['marital_status','Estado civil'],['profession','Profissão'],['address','Endereço residencial']] as const).map(([key,label]) => (
+          <div key={key} className={key === 'address' ? 'sm:col-span-2' : ''}>
+            <label htmlFor={`owner_${key}`} className="label">{label}</label>
+            <input id={`owner_${key}`} name={`document_${key}`} defaultValue={initialData?.document_data?.[key] ?? ''} className="input" />
+          </div>
+        ))}
         <div className="sm:col-span-2">
           <label htmlFor="notes" className="label">Observações</label>
           <textarea id="notes" name="notes" rows={4} maxLength={2000} defaultValue={initialData?.notes ?? ""} className="input" placeholder="Informações adicionais" />

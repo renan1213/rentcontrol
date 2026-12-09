@@ -1,4 +1,4 @@
-﻿export type PropertyOwnerRow = {
+export type PropertyOwnerRow = {
   id: string;
   user_id: string;
   full_name: string;
@@ -6,6 +6,7 @@
   email: string | null;
   phone: string | null;
   notes: string | null;
+  document_data: Record<string, string> | null;
   is_active: boolean;
   created_at: string;
   updated_at: string;
@@ -21,6 +22,7 @@ export type TenantRow = {
   email: string | null;
   phone: string | null;
   notes: string | null;
+  document_data: Record<string, string> | null;
   status: TenantStatus;
   created_at: string;
   updated_at: string;
@@ -58,6 +60,7 @@ export type ContractRow = {
   status: ContractStatus;
   payment_method_notes: string | null;
   notes: string | null;
+  document_data: Record<string, string> | null;
   created_at: string;
   updated_at: string;
 };

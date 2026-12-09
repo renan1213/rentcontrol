@@ -95,7 +95,7 @@ export async function listContracts(
     let query = supabase
       .from("contracts")
       .select(
-        "id,user_id,property_id,tenant_id,rent_amount,due_day,start_date,end_date,status,payment_method_notes,notes,created_at,updated_at,property:properties(id,title,city,state),tenant:tenants(id,full_name)",
+        "id,user_id,property_id,tenant_id,rent_amount,due_day,start_date,end_date,status,payment_method_notes,notes,document_data,created_at,updated_at,property:properties(id,title,city,state),tenant:tenants(id,full_name)",
       )
       .order("created_at", { ascending: false });
 
@@ -147,7 +147,7 @@ export async function getContract(
     const { data, error } = await supabase
       .from("contracts")
       .select(
-        "id,user_id,property_id,tenant_id,rent_amount,due_day,start_date,end_date,status,payment_method_notes,notes,created_at,updated_at,property:properties(id,title,city,state),tenant:tenants(id,full_name)",
+        "id,user_id,property_id,tenant_id,rent_amount,due_day,start_date,end_date,status,payment_method_notes,notes,document_data,created_at,updated_at,property:properties(id,title,city,state),tenant:tenants(id,full_name)",
       )
       .eq("id", id)
       .maybeSingle();
@@ -232,6 +232,7 @@ export async function createContractAction(
         status: parseContractStatus(formData.get("status")),
         payment_method_notes: normalizeOptionalText(formData.get("payment_method_notes")),
         notes: normalizeOptionalText(formData.get("notes")),
+        document_data: Object.fromEntries(["purpose","guarantee_type","guarantee_details","adjustment_index","city"].map((key) => [key, normalizeOptionalText(formData.get(`document_${key}`)) ?? ""])),
       })
       .select("id")
       .single();
@@ -284,6 +285,7 @@ export async function updateContractAction(
         status: parseContractStatus(formData.get("status")),
         payment_method_notes: normalizeOptionalText(formData.get("payment_method_notes")),
         notes: normalizeOptionalText(formData.get("notes")),
+        document_data: Object.fromEntries(["purpose","guarantee_type","guarantee_details","adjustment_index","city"].map((key) => [key, normalizeOptionalText(formData.get(`document_${key}`)) ?? ""])),
       })
       .eq("id", contractId);
 

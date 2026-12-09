@@ -105,7 +105,31 @@ export function ContractForm({ action, properties, tenants, initialData, submitL
           </select>
         </div>
 
-        <div className="space-y-1.5 sm:col-span-2">
+        <div className="sm:col-span-2 border-t border-border pt-4">
+          <h3 className="text-sm font-semibold">Parâmetros do documento</h3>
+          <p className="mt-1 text-xs text-muted">Esses campos complementam o modelo fixo do contrato enviado.</p>
+        </div>
+        <div className="space-y-1.5">
+          <label htmlFor="doc_purpose" className="label">Finalidade do imóvel</label>
+          <select id="doc_purpose" name="document_purpose" className="input" defaultValue={initialData?.document_data?.purpose ?? 'RESIDENCIAL'}><option>RESIDENCIAL</option><option>COMERCIAL</option><option>MISTA</option></select>
+        </div>
+        <div className="space-y-1.5">
+          <label htmlFor="doc_guarantee" className="label">Garantia locatícia</label>
+          <select id="doc_guarantee" name="document_guarantee_type" className="input" defaultValue={initialData?.document_data?.guarantee_type ?? 'none'}><option value="none">Sem garantia informada</option><option value="fiador">Fiador</option><option value="caucao">Caução</option><option value="seguro">Seguro-fiança</option></select>
+        </div>
+        <div className="space-y-1.5">
+          <label htmlFor="doc_guarantee_details" className="label">Dados do fiador / garantia</label>
+          <input id="doc_guarantee_details" name="document_guarantee_details" className="input" defaultValue={initialData?.document_data?.guarantee_details ?? ''} />
+        </div>
+        <div className="space-y-1.5">
+          <label htmlFor="doc_adjustment" className="label">Índice de reajuste</label>
+          <input id="doc_adjustment" name="document_adjustment_index" className="input" defaultValue={initialData?.document_data?.adjustment_index ?? 'IGPM'} />
+        </div>
+        <div className="space-y-1.5">
+          <label htmlFor="doc_city" className="label">Cidade de assinatura</label>
+          <input id="doc_city" name="document_city" className="input" defaultValue={initialData?.document_data?.city ?? 'São Benedito-CE'} />
+        </div>
+        <div className="space-y-1.5">
           <label htmlFor="payment_method_notes" className="block text-sm font-medium text-foreground">Observações de pagamento</label>
           <textarea id="payment_method_notes" name="payment_method_notes" rows={3} defaultValue={initialData?.payment_method_notes ?? ""}
             className="input"

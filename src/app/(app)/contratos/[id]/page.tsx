@@ -46,7 +46,9 @@ export default async function ContratoDetalhesPage({ params, searchParams }: Pag
         actions={
           <>
             <Link href="/contratos" className="btn btn-secondary">Voltar</Link>
-            <Link href={`/contratos/${data.id}/editar`} className="btn btn-primary">Editar</Link>
+            <Link href={`/contratos/${data.id}/editar`} className="btn btn-secondary">Editar</Link>
+            <Link href={`/contratos/${data.id}/documentos/contrato`} className="btn btn-primary">Gerar contrato PDF</Link>
+            <Link href={`/contratos/${data.id}/documentos/carne`} className="btn btn-secondary">Gerar carnê</Link>
           </>
         }
       />
