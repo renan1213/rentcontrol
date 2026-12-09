@@ -1,6 +1,7 @@
 "use client";
 
 import { Header } from "@/components/layout/header";
+import { ResponsiveTables } from "@/components/layout/responsive-tables";
 
 type AppShellProps = {
   children: React.ReactNode;
@@ -18,6 +19,7 @@ export function AppShell({ children, userName, userEmail }: AppShellProps): Reac
         Pular para o conteúdo
       </a>
       <Header userName={userName} userEmail={userEmail} />
+      <ResponsiveTables />
       <main id="conteudo" className="flex-1 px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
         <div className="mx-auto w-full max-w-7xl">{children}</div>
       </main>

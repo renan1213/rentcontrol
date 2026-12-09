@@ -8,6 +8,7 @@ import { useFormStatus } from "react-dom";
 import type { TenantFormState } from "@/app/(app)/inquilinos/actions";
 import type { TenantRow } from "@/lib/domain/types";
 
+import { MaskedInput } from "@/components/ui/masked-input";
 import { TENANT_STATUS_OPTIONS } from "@/lib/domain/labels";
 
 type TenantFormProps = {
@@ -55,10 +56,11 @@ export function TenantForm({ action, initialData, submitLabel }: TenantFormProps
           <label htmlFor="document" className="block text-sm font-medium text-foreground">
             Documento (CPF/CNPJ)
           </label>
-          <input
+          <MaskedInput
+            mask="cpfcnpj"
             id="document"
             name="document"
-            defaultValue={initialData?.document ?? ""}
+            defaultValue={initialData?.document}
             className="input"
             placeholder="000.000.000-00"
           />
@@ -100,10 +102,11 @@ export function TenantForm({ action, initialData, submitLabel }: TenantFormProps
           <label htmlFor="phone" className="block text-sm font-medium text-foreground">
             Telefone / WhatsApp
           </label>
-          <input
+          <MaskedInput
+            mask="phone"
             id="phone"
             name="phone"
-            defaultValue={initialData?.phone ?? ""}
+            defaultValue={initialData?.phone}
             className="input"
             placeholder="(11) 99999-9999"
           />
