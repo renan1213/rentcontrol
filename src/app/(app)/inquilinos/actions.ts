@@ -50,7 +50,7 @@ export async function listTenants(
     const supabase = await createClient();
     let query = supabase
       .from("tenants")
-      .select("id,user_id,full_name,document,email,phone,notes,status,created_at,updated_at")
+      .select("id,user_id,full_name,document,email,phone,notes,document_data,status,created_at,updated_at")
       .order("full_name", { ascending: true });
 
     const term = (search ?? "").trim();
@@ -83,7 +83,7 @@ export async function getTenant(
     const supabase = await createClient();
     const { data, error } = await supabase
       .from("tenants")
-      .select("id,user_id,full_name,document,email,phone,notes,status,created_at,updated_at")
+      .select("id,user_id,full_name,document,email,phone,notes,document_data,status,created_at,updated_at")
       .eq("id", id)
       .maybeSingle();
 
@@ -121,6 +121,7 @@ export async function createTenantAction(
         email: normalizeOptionalText(formData.get("email")),
         phone: normalizeOptionalText(formData.get("phone")),
         notes: normalizeOptionalText(formData.get("notes")),
+        document_data: Object.fromEntries(["rg","nationality","marital_status","profession","birth_date","birthplace","address"].map((key) => [key, normalizeOptionalText(formData.get(`document_${key}`)) ?? ""])),
         status: parseTenantStatus(formData.get("status")),
       })
       .select("id")
@@ -163,6 +164,7 @@ export async function updateTenantAction(
         email: normalizeOptionalText(formData.get("email")),
         phone: normalizeOptionalText(formData.get("phone")),
         notes: normalizeOptionalText(formData.get("notes")),
+        document_data: Object.fromEntries(["rg","nationality","marital_status","profession","birth_date","birthplace","address"].map((key) => [key, normalizeOptionalText(formData.get(`document_${key}`)) ?? ""])),
         status: parseTenantStatus(formData.get("status")),
       })
       .eq("id", tenantId);

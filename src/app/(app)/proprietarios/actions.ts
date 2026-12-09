@@ -14,7 +14,7 @@ export type OwnerFormState = { error: string | null };
 
 export type OwnerListRow = PropertyOwnerRow & { properties_count: number };
 
-const OWNER_COLUMNS = "id,user_id,full_name,document,email,phone,notes,is_active,created_at,updated_at";
+const OWNER_COLUMNS = "id,user_id,full_name,document,email,phone,notes,document_data,is_active,created_at,updated_at";
 
 function validate(formData: FormData):
   | { ok: true; values: { full_name: string; document: string | null; email: string | null; phone: string | null; notes: string | null; is_active: boolean } }
@@ -114,7 +114,7 @@ export async function createOwnerAction(_prev: OwnerFormState, formData: FormDat
     const supabase = await createClient();
     const { data, error } = await supabase
       .from("property_owners")
-      .insert({ user_id: user.id, ...parsed.values })
+      .insert({ user_id: user.id, ...parsed.values, document_data: Object.fromEntries(["rg","nationality","marital_status","profession","address"].map((key) => [key, normalizeOptionalText(formData.get(`document_${key}`)) ?? ""])) })
       .select("id")
       .single();
     if (error || !data) {
@@ -137,7 +137,7 @@ export async function updateOwnerAction(ownerId: string, _prev: OwnerFormState, 
   try {
     await requireUser("/proprietarios");
     const supabase = await createClient();
-    const { error } = await supabase.from("property_owners").update(parsed.values).eq("id", ownerId);
+    const { error } = await supabase.from("property_owners").update({ ...parsed.values, document_data: Object.fromEntries(["rg","nationality","marital_status","profession","address"].map((key) => [key, normalizeOptionalText(formData.get(`document_${key}`)) ?? ""])) }).eq("id", ownerId);
     if (error) {
       logSupabaseError("updateOwnerAction", error);
       return { error: "Não foi possível atualizar o proprietário. Verifique os dados e tente novamente." };

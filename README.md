@@ -131,3 +131,23 @@ A validação final foi executada com sucesso:
 - Os termos e a privacidade estão em texto provisório, sinalizado no próprio conteúdo.
 - As integrações bancárias/Open Finance/PIX automatizado/WhatsApp, conciliação automática e cobrança recorrente automática não fazem parte deste estado do produto.
 - Histórico de alterações e versões está em `changelog.md`.
+
+## Geração de contrato e carnê de aluguel
+
+A versão inclui geração de documentos para impressão a partir dos dados do contrato:
+
+- **Gerar contrato PDF**: abre o contrato preenchido com locador, locatário, imóvel, valor, vigência, vencimento e parâmetros documentais. Use `Imprimir / Salvar em PDF` no navegador para exportar.
+- **Gerar carnê**: cria os recibos mensais do período contratual, com duas vias por competência e a ilustração original do modelo de carnê.
+- Os campos complementares são armazenados em `document_data` nas tabelas `property_owners`, `tenants` e `contracts`.
+
+### Migration obrigatória
+
+Antes de usar a geração de documentos em um ambiente Supabase, aplique `supabase/migrations/0008_document_generation_fields.sql` no banco. A migration adiciona somente colunas JSONB com `{}` como padrão e preserva os registros existentes.
+
+### Observações
+
+- A geração do carnê não cria pagamentos nem marca cobranças como pagas.
+- Contratos sem data final geram 12 competências no carnê.
+- O documento é preparado para impressão pelo navegador; selecione **Salvar como PDF** na janela de impressão.
+- Os dados documentais complementares devem ser preenchidos nos cadastros de proprietários, inquilinos e contratos antes de emitir o contrato definitivo.
+- O texto das cláusulas foi transcrito do modelo fornecido; divergências internas do modelo original devem ser revisadas pelas partes e por assessoria jurídica antes de assinar.

@@ -1,0 +1,23 @@
+@page { size: A4; margin: 18mm 17mm; }
+@media print {
+  body { background: #fff !important; color: #111 !important; }
+  .document-toolbar { display: none !important; }
+  .document-page { box-shadow: none !important; border: 0 !important; margin: 0 !important; width: auto !important; min-height: 0 !important; }
+  .document-page + .document-page { break-before: page; }
+}
+.document-page { background: white; color: #111; max-width: 210mm; min-height: 260mm; margin: 0 auto 24px; padding: 18mm 17mm; box-shadow: 0 2px 18px #0001; font-family: Arial, sans-serif; font-size: 11pt; line-height: 1.45; }
+.document-page h1 { text-align: center; font-size: 16pt; margin: 0 0 22px; }
+.document-page h2 { font-size: 11pt; margin: 15px 0 5px; }
+.document-page p { margin: 5px 0; text-align: justify; }
+.document-page .signatures { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 55px; text-align: center; }
+.document-page .signature-line { border-top: 1px solid #222; padding-top: 7px; }
+.receipt-sheet { display: grid; gap: 12mm; }
+.receipt { border: 1px solid #4b83aa; display: grid; grid-template-columns: 36% 64%; min-height: 105mm; font-size: 10pt; font-style: italic; font-weight: 600; }
+.receipt .stub, .receipt .main { padding: 7mm 5mm; }
+.receipt .stub { border-right: 1px solid #4b83aa; }
+.receipt h2 { text-align: center; font-size: 11pt; margin: 0 0 8px; }
+.receipt p { text-align: left; margin: 8px 0; }
+.receipt .signature { margin-top: 12px; }
+
+.receipt .main { position: relative; padding-right: 28mm; }
+.receipt-house { position: absolute; right: 4mm; top: 42%; width: 22mm; height: auto; opacity: .75; }
