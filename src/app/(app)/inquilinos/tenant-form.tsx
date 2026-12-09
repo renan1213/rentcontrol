@@ -8,6 +8,7 @@ import { useFormStatus } from "react-dom";
 import type { TenantFormState } from "@/app/(app)/inquilinos/actions";
 import type { TenantRow } from "@/lib/domain/types";
 
+import { AddressWithCep } from "@/components/ui/address-with-cep";
 import { MaskedInput } from "@/components/ui/masked-input";
 import { TENANT_STATUS_OPTIONS } from "@/lib/domain/labels";
 
@@ -116,12 +117,13 @@ export function TenantForm({ action, initialData, submitLabel }: TenantFormProps
           <h3 className="text-sm font-semibold">Dados para o contrato de locação</h3>
           <p className="mt-1 text-xs text-muted">Informações complementares do locatário usadas no documento automático.</p>
         </div>
-        {([['rg','RG'],['nationality','Nacionalidade'],['marital_status','Estado civil'],['profession','Profissão'],['birth_date','Data de nascimento'],['birthplace','Naturalidade'],['address','Endereço residencial']] as const).map(([key,label]) => (
-          <div key={key} className={key === 'address' ? 'sm:col-span-2' : ''}>
+        {([['rg','RG'],['nationality','Nacionalidade'],['marital_status','Estado civil'],['profession','Profissão'],['birth_date','Data de nascimento'],['birthplace','Naturalidade']] as const).map(([key,label]) => (
+          <div key={key}>
             <label htmlFor={`tenant_${key}`} className="label">{label}</label>
             <input id={`tenant_${key}`} name={`document_${key}`} type={key === 'birth_date' ? 'date' : 'text'} defaultValue={initialData?.document_data?.[key] ?? ''} className="input" />
           </div>
         ))}
+        <AddressWithCep idPrefix="tenant" name="document_address" label="Endereço residencial" defaultValue={initialData?.document_data?.address} />
         <div className="space-y-1.5 sm:col-span-2">
           <label htmlFor="notes" className="block text-sm font-medium text-foreground">
             Observações
