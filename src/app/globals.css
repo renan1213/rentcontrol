@@ -314,6 +314,56 @@ body {
 }
 
 /* ==========================================================================
+   Celular (até 639px): campos maiores, botões fáceis de tocar e tabelas em cartões
+   ========================================================================== */
+@media (max-width: 639px) {
+  /* 16px evita o zoom automático do iOS ao focar um campo */
+  .input { font-size: 1rem; }
+  .btn { height: 2.75rem; }
+  .btn-sm { height: 2.5rem; font-size: 0.8125rem; }
+  main { overflow-x: clip; }
+
+  .table-card { background: transparent; border: 0; box-shadow: none; overflow: visible; }
+  .table-card .overflow-x-auto { overflow: visible; }
+  .table-card table, .table-card tbody { display: block; width: 100%; min-width: 0; }
+  .table-card thead { display: none; }
+  .table-card tbody { display: grid; gap: 0.75rem; }
+  .table-card tr {
+    display: block;
+    border: 1px solid var(--border);
+    border-radius: 1rem;
+    background: var(--surface);
+    box-shadow: var(--shadow-card);
+    padding: 0.25rem 0;
+  }
+  .table-card td {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.5rem 1rem !important;
+    text-align: right;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .table-card td::before {
+    content: attr(data-label);
+    flex: 0 0 38%;
+    text-align: left;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted-foreground);
+    padding-top: 0.125rem;
+  }
+  .table-card td[data-label=""]::before { display: none; }
+  .table-card td:last-child { border-top: 1px solid var(--border-subtle); margin-top: 0.25rem; padding-top: 0.75rem !important; }
+  .table-card td:last-child > div { width: 100%; justify-content: stretch; }
+  .table-card td:last-child .btn { flex: 1; }
+}
+
+/* ==========================================================================
    Animations
    ========================================================================== */
 @keyframes fade-up {

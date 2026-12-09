@@ -7,6 +7,7 @@ import { useActionState } from "react";
 import type { OwnerFormState } from "@/app/(app)/proprietarios/actions";
 import type { PropertyOwnerRow } from "@/lib/domain/types";
 
+import { MaskedInput } from "@/components/ui/masked-input";
 import { SubmitButton } from "@/components/ui/submit-button";
 
 type OwnerFormProps = {
@@ -28,7 +29,7 @@ export function OwnerForm({ action, initialData, submitLabel }: OwnerFormProps):
         </div>
         <div>
           <label htmlFor="document" className="label">Documento (CPF/CNPJ)</label>
-          <input id="document" name="document" maxLength={30} defaultValue={initialData?.document ?? ""} className="input" placeholder="000.000.000-00" />
+          <MaskedInput mask="cpfcnpj" id="document" name="document" defaultValue={initialData?.document} className="input" placeholder="000.000.000-00" />
         </div>
         <div>
           <label htmlFor="is_active" className="label">Situação</label>
@@ -43,7 +44,7 @@ export function OwnerForm({ action, initialData, submitLabel }: OwnerFormProps):
         </div>
         <div>
           <label htmlFor="phone" className="label">Telefone / WhatsApp</label>
-          <input id="phone" name="phone" maxLength={30} defaultValue={initialData?.phone ?? ""} className="input" placeholder="(11) 99999-9999" />
+          <MaskedInput mask="phone" id="phone" name="phone" defaultValue={initialData?.phone} className="input" placeholder="(11) 99999-9999" />
         </div>
         <div className="sm:col-span-2 border-t border-border pt-4">
           <h3 className="text-sm font-semibold">Dados para o contrato de locação</h3>
