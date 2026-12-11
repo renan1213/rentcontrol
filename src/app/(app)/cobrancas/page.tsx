@@ -13,7 +13,6 @@ import { formatBRL } from "@/lib/format/currency";
 import { formatDateBR } from "@/lib/format/date";
 
 export const metadata: Metadata = { title: "Cobranças" };
-export const instant = false;
 
 type PageProps = {
   searchParams: Promise<{ q?: string; status?: string; competencia?: string }>;

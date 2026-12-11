@@ -37,7 +37,6 @@ import { createClient } from "@/lib/supabase/server";
 import { getServerUser } from "@/lib/supabase/session";
 
 export const metadata: Metadata = { title: "Dashboard" };
-export const instant = false;
 
 type PageProps = {
   searchParams: Promise<{ periodo?: string; de?: string; ate?: string }>;

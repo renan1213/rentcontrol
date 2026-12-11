@@ -14,7 +14,6 @@ import { formatBRL } from "@/lib/format/currency";
 import { formatDateBR } from "@/lib/format/date";
 
 export const metadata: Metadata = { title: "Detalhes do contrato" };
-export const instant = false;
 
 type PageProps = {
   params: Promise<{ id: string }>;

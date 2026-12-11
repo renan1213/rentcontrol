@@ -10,7 +10,6 @@ import { OwnerForm } from "@/app/(app)/proprietarios/owner-form";
 import { PageHeader } from "@/components/domain/page-header";
 
 export const metadata: Metadata = { title: "Editar proprietário" };
-export const instant = false;
 
 type PageProps = { params: Promise<{ id: string }> };
 

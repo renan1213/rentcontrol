@@ -9,7 +9,6 @@ import { PropertyForm } from "@/app/(app)/imoveis/property-form";
 import { PageHeader } from "@/components/domain/page-header";
 
 export const metadata: Metadata = { title: "Novo imóvel" };
-export const instant = false;
 
 export default async function NovoImovelPage(): Promise<JSX.Element> {
   await connection();

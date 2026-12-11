@@ -13,7 +13,6 @@ export const metadata: Metadata = {
   title: "Entrar",
 };
 
-export const instant = false;
 
 
 type LoginPageProps = {

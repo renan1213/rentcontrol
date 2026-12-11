@@ -9,7 +9,6 @@ import { PageHeader } from "@/components/domain/page-header";
 import { StatusBadge } from "@/components/domain/status-badge";
 
 export const metadata: Metadata = { title: "Imóveis" };
-export const instant = false;
 
 type PageProps = {
   searchParams: Promise<{ q?: string; status?: string; sucesso?: string }>;

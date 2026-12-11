@@ -6,7 +6,6 @@ import { connection } from "next/server";
 import { EntryEditPage } from "@/components/domain/entry-pages";
 
 export const metadata: Metadata = { title: "Editar lançamento" };
-export const instant = false;
 
 type PageProps = {
   params: Promise<{ id: string }>;

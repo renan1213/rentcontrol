@@ -9,7 +9,6 @@ export const metadata: Metadata = {
   title: "Criar conta",
 };
 
-export const instant = false;
 
 export default async function CadastroPage(): Promise<JSX.Element> {
   await connection();

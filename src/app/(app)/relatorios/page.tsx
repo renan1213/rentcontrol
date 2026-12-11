@@ -18,7 +18,6 @@ import { resolvePeriod } from "@/lib/period";
 
 
 export const metadata: Metadata = { title: "Relatórios" };
-export const instant = false;
 
 type PageProps = {
   searchParams: Promise<{ tipo?: string; periodo?: string; de?: string; ate?: string; page?: string }>;

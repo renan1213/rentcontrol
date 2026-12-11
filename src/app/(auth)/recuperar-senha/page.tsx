@@ -14,7 +14,6 @@ export const metadata: Metadata = {
   title: "Recuperar senha",
 };
 
-export const instant = false;
 
 
 type RecoverPageProps = {

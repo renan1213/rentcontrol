@@ -9,7 +9,6 @@ import { TenantForm } from "@/app/(app)/inquilinos/tenant-form";
 import { PageHeader } from "@/components/domain/page-header";
 
 export const metadata: Metadata = { title: "Novo inquilino" };
-export const instant = false;
 
 export default async function NovoInquilinoPage(): Promise<JSX.Element> {
   await connection();

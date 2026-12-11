@@ -13,7 +13,6 @@ import { EmptyState } from "@/components/ui/empty-state";
 import { formatDateBR } from "@/lib/format/date";
 
 export const metadata: Metadata = { title: "Proprietário" };
-export const instant = false;
 
 type PageProps = {
   params: Promise<{ id: string }>;

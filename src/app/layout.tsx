@@ -24,7 +24,6 @@ export const metadata: Metadata = {
     "Plataforma de gestão de aluguéis com visão centralizada de imóveis, contratos e cobranças.",
 };
 
-export const instant = false;
 
 export default function RootLayout({
 

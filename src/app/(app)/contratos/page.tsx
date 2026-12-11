@@ -10,7 +10,6 @@ import { StatusBadge } from "@/components/domain/status-badge";
 import { formatBRL } from "@/lib/format/currency";
 
 export const metadata: Metadata = { title: "Contratos" };
-export const instant = false;
 
 type PageProps = {
   searchParams: Promise<{ q?: string; status?: string; sucesso?: string }>;

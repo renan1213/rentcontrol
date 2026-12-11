@@ -8,7 +8,6 @@ import type { EntryListSearch } from "@/components/domain/entry-pages";
 import { EntryListPage } from "@/components/domain/entry-pages";
 
 export const metadata: Metadata = { title: "Despesas" };
-export const instant = false;
 
 type PageProps = { searchParams: Promise<EntryListSearch> };
 

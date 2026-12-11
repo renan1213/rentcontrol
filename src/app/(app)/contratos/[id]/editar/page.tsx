@@ -10,7 +10,6 @@ import { ContractForm } from "@/app/(app)/contratos/contract-form";
 import { PageHeader } from "@/components/domain/page-header";
 
 export const metadata: Metadata = { title: "Editar contrato" };
-export const instant = false;
 
 type PageProps = { params: Promise<{ id: string }> };
 

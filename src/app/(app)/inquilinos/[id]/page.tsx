@@ -12,7 +12,6 @@ import { StatusBadge } from "@/components/domain/status-badge";
 import { formatDateBR } from "@/lib/format/date";
 
 export const metadata: Metadata = { title: "Detalhes do inquilino" };
-export const instant = false;
 
 type PageProps = {
   params: Promise<{ id: string }>;

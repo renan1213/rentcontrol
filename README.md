@@ -156,3 +156,32 @@ Antes de usar a geração de documentos em um ambiente Supabase, aplique `supaba
 ### Proprietários pessoa física e jurídica
 
 O cadastro de proprietários aceita pessoa física (CPF) e pessoa jurídica (CNPJ). Para empresas, o CNPJ pode ser consultado pela BrasilAPI (`/api/cnpj/v1/{cnpj}`) para sugerir razão social, endereço e contatos; os dados retornados devem ser conferidos pelo usuário antes de salvar. A consulta depende de conexão e disponibilidade do serviço externo; o preenchimento manual continua disponível. O tipo de pessoa e o endereço empresarial são armazenados em `property_owners.document_data`, sem exigir nova migration.
+
+## Deploy no Cloudflare
+
+O projeto usa o adaptador [`@opennextjs/cloudflare`](https://opennext.js.org/cloudflare) e roda como Worker (com assets estáticos). O `@cloudflare/next-on-pages` está descontinuado e não é usado.
+
+### Pelo painel (Workers Builds, conectado ao GitHub)
+
+1. Cloudflare Dashboard → **Workers & Pages** → **Create** → importar o repositório do GitHub.
+2. **Build command:** `npx opennextjs-cloudflare build`
+3. **Deploy command:** `npx wrangler deploy`
+4. **Variáveis de build** (obrigatórias, são embutidas no build):
+   - `NEXT_PUBLIC_SUPABASE_URL`
+   - `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`
+   - `NEXT_PUBLIC_APP_URL` (URL final em `https`, por exemplo `https://rentcontrol.<conta>.workers.dev` ou o domínio próprio)
+5. No Supabase, em **Authentication → URL Configuration**, adicione `<NEXT_PUBLIC_APP_URL>/auth/callback` às Redirect URLs.
+
+### Pela linha de comando
+
+```bash
+npm run preview   # build + execução local no runtime do Cloudflare
+npm run deploy    # build + deploy (precisa de `wrangler login`)
+```
+
+Para testar localmente com variáveis, copie `.dev.vars.example` para `.dev.vars` e preencha.
+
+### Observações
+
+- `cacheComponents` e `partialPrefetching` foram desativados porque o Cache Components ainda não é totalmente suportado no Cloudflare. O projeto não usa `"use cache"`, e o `export const instant = false` das páginas foi removido por depender dessa opção.
+- O `src/proxy.ts` (Node.js middleware do Next 16) roda no Cloudflare por suporte **experimental** do adaptador. Foi testado localmente (redirecionamento de rotas protegidas e rotas públicas), mas vale conferir login/cadastro/recuperação de senha após o primeiro deploy.

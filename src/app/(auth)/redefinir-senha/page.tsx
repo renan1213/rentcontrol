@@ -14,7 +14,6 @@ export const metadata: Metadata = {
   title: "Redefinir senha",
 };
 
-export const instant = false;
 
 
 export default async function ResetPasswordPage(): Promise<JSX.Element> {

@@ -15,7 +15,6 @@ import { formatDateBR } from "@/lib/format/date";
 import { resolvePeriod } from "@/lib/period";
 
 export const metadata: Metadata = { title: "Pagamentos" };
-export const instant = false;
 
 type PageProps = {
   searchParams: Promise<{ periodo?: string; de?: string; ate?: string; page?: string }>;

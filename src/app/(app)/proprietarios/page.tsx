@@ -11,7 +11,6 @@ import { EmptyState } from "@/components/ui/empty-state";
 import { Pagination, paginate } from "@/components/ui/pagination";
 
 export const metadata: Metadata = { title: "Proprietários" };
-export const instant = false;
 
 type PageProps = { searchParams: Promise<{ q?: string; status?: string; page?: string; sucesso?: string }> };
 

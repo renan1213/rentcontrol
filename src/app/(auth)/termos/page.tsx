@@ -8,7 +8,6 @@ export const metadata: Metadata = {
   title: "Termos de uso",
 };
 
-export const instant = false;
 
 export default async function TermosPage(): Promise<JSX.Element> {
   await connection();

@@ -9,7 +9,6 @@ import { OwnerForm } from "@/app/(app)/proprietarios/owner-form";
 import { PageHeader } from "@/components/domain/page-header";
 
 export const metadata: Metadata = { title: "Novo proprietário" };
-export const instant = false;
 
 export default async function NovoProprietarioPage(): Promise<JSX.Element> {
   await connection();

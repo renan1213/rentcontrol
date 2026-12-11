@@ -10,7 +10,6 @@ import { TenantForm } from "@/app/(app)/inquilinos/tenant-form";
 import { PageHeader } from "@/components/domain/page-header";
 
 export const metadata: Metadata = { title: "Editar inquilino" };
-export const instant = false;
 
 type PageProps = { params: Promise<{ id: string }> };
 

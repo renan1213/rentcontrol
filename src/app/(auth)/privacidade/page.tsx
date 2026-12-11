@@ -8,7 +8,6 @@ export const metadata: Metadata = {
   title: "Política de privacidade",
 };
 
-export const instant = false;
 
 export default async function PrivacidadePage(): Promise<JSX.Element> {
   await connection();

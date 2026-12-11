@@ -10,7 +10,6 @@ import { PropertyForm } from "@/app/(app)/imoveis/property-form";
 import { PageHeader } from "@/components/domain/page-header";
 
 export const metadata: Metadata = { title: "Editar imóvel" };
-export const instant = false;
 
 type PageProps = { params: Promise<{ id: string }> };
 

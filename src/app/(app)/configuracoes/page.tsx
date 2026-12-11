@@ -15,7 +15,6 @@ import {
 import { PageHeader } from "@/components/domain/page-header";
 
 export const metadata: Metadata = { title: "Configurações" };
-export const instant = false;
 
 export default async function ConfiguracoesPage(): Promise<JSX.Element> {
   await connection();

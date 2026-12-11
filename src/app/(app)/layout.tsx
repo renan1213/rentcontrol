@@ -7,7 +7,6 @@ import { AppShell } from "@/components/layout/app-shell";
 import { createClient } from "@/lib/supabase/server";
 import { getServerUser } from "@/lib/supabase/session";
 
-export const instant = false;
 
 export default async function AppLayout({
   children,

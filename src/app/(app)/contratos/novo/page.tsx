@@ -9,7 +9,6 @@ import { ContractForm } from "@/app/(app)/contratos/contract-form";
 import { PageHeader } from "@/components/domain/page-header";
 
 export const metadata: Metadata = { title: "Novo contrato" };
-export const instant = false;
 
 export default async function NovoContratoPage(): Promise<JSX.Element> {
   await connection();
