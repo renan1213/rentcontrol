@@ -95,17 +95,16 @@ export default async function RentBookPage({ params }: Props): Promise<JSX.Eleme
 
   const address = formatAddress(property) || titleCase(property.title);
   const city = titleCase(property.city) || "São Benedito";
-  const start = new Date(`${contract.start_date}T12:00:00`);
+  const bookletYear = new Date().getFullYear();
   const periods: Period[] = [];
 
-  // O carnê tem exatamente 12 competências, começando no mês de entrada.
-  for (let index = 0; index < 12; index += 1) {
-    const monthDate = new Date(start.getFullYear(), start.getMonth() + index, 1);
-    const due = dueDate(monthDate.getFullYear(), monthDate.getMonth(), contract.due_day);
+  // O carnê anual segue sempre o ano-calendário: janeiro a dezembro.
+  for (let monthIndex = 0; monthIndex < 12; monthIndex += 1) {
+    const due = dueDate(bookletYear, monthIndex, contract.due_day);
     periods.push({
-      month: `${months[monthDate.getMonth()]} / ${monthDate.getFullYear()}`,
+      month: `${months[monthIndex]} / ${bookletYear}`,
       due: formatDateBR(dateISO(due)),
-      year: String(due.getFullYear()),
+      year: String(bookletYear),
     });
   }
 
