@@ -51,43 +51,282 @@
 .receipt .meta { display: flex; gap: 12mm; margin-bottom: 3mm; }
 .receipt-house { position: absolute; right: 5mm; top: 38%; width: 22mm; height: auto; opacity: .75; }
 
-/* ---------- Recibo de aluguel: layout baseado na foto enviada ---------- */
+/* ---------- Capa do carnê: identidade própria, inspirada na referência enviada ---------- */
 .rent-book-screen { background: #f1f2f4; }
-.rent-book-cover {
-  box-sizing: border-box; display: block; width: 182mm; height: 82mm; min-height: 82mm;
-  margin: 0 auto 24px; padding: 3mm 8mm 4mm; border: 1.2px solid #3c82a8;
-  border-radius: 0; background: #fff; box-shadow: 0 1px 5px rgba(0,0,0,.08);
-  color: #111; font-family: Arial, Helvetica, sans-serif; font-size: 12pt;
-  line-height: 1.35; overflow: hidden;
+.rent-book-front-cover {
+  box-sizing: border-box;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 182mm;
+  min-height: 267mm;
+  margin: 0 auto 24px;
+  padding: 13mm 13mm 10mm;
+  overflow: hidden;
+  border: 1px solid #d9e0e6;
+  background: #fff;
+  color: #17212b;
+  font-family: Arial, Helvetica, sans-serif;
 }
-.rent-book-cover h1 {
-  margin: 0 0 7mm; padding: 0; border: 0; color: #111; text-align: center;
-  font-family: Arial, Helvetica, sans-serif; font-size: 16pt; font-style: italic;
-  font-weight: 800; letter-spacing: 0; line-height: 1.2;
+.rent-book-front-cover::before {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 3mm;
+  background: #2f6f99;
+  content: "";
 }
-.rent-book-cover__body { display: flex; align-items: center; gap: 4mm; width: 100%; }
-.rent-book-cover__fields { display: grid; flex: 1 1 auto; min-width: 0; gap: 6mm; }
-.rent-book-cover__fields p {
-  margin: 0; padding: 0; color: #111; font-family: Arial, Helvetica, sans-serif;
-  font-size: 13.5pt; font-style: italic; font-weight: 800; line-height: 1.35;
-  text-align: left; overflow-wrap: anywhere;
+.rent-cover-topline, .rent-cover-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8mm;
 }
-.rent-book-cover__name-row { display: flex; align-items: baseline; justify-content: space-between; gap: 5mm; }
-.rent-book-cover__name-row .rent-book-cover__tenant { flex: 1 1 auto; }
-.rent-book-cover__name-row .rent-book-cover__amount { flex: 0 0 auto; white-space: nowrap; }
-.rent-book-cover__fields .rent-book-cover__address,
-.rent-book-cover__fields .rent-book-cover__date { font-size: 13.5pt; }
-.rent-book-cover__house {
-  display: block; flex: 0 0 34mm; width: 34mm; height: 48mm;
-  object-fit: contain; opacity: .95;
+.rent-cover-brand {
+  color: #263d50;
+  font-size: 10pt;
+  font-weight: 800;
+  letter-spacing: .18em;
 }
-@page rent-cover { size: A4; margin: 14mm; @bottom-center { content: none; } }
+.rent-cover-kicker, .rent-cover-footer {
+  color: #7b8791;
+  font-size: 7pt;
+  font-weight: 700;
+  letter-spacing: .14em;
+}
+.rent-cover-hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8mm;
+  min-height: 90mm;
+  margin: 10mm -13mm 0;
+  padding: 12mm 13mm;
+  background: linear-gradient(115deg, #f1f4f6 0%, #f8fafb 58%, #fff 100%);
+}
+.rent-cover-copy { position: relative; z-index: 1; flex: 1 1 auto; }
+.rent-cover-overline {
+  margin: 0 0 5mm;
+  color: #6f8290;
+  font-size: 8pt;
+  font-weight: 700;
+  letter-spacing: .2em;
+}
+.rent-cover-copy h1 {
+  margin: 0;
+  color: #20394c;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 34pt;
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: -.04em;
+  line-height: 1.02;
+}
+.rent-cover-subtitle {
+  margin: 6mm 0 0;
+  color: #65727d;
+  font-size: 10pt;
+  letter-spacing: .02em;
+}
+.rent-cover-house {
+  display: block;
+  flex: 0 0 62mm;
+  width: 62mm;
+  height: 72mm;
+  object-fit: contain;
+  opacity: .88;
+}
+.rent-cover-identity {
+  margin-top: 10mm;
+  padding: 10mm 0;
+  border-top: 1px solid #dce3e8;
+  border-bottom: 1px solid #dce3e8;
+}
+.rent-cover-label {
+  margin: 0 0 3mm;
+  color: #73818c;
+  font-size: 7.5pt;
+  font-weight: 700;
+  letter-spacing: .16em;
+}
+.rent-cover-identity h2 {
+  margin: 0 0 9mm;
+  color: #172b3a;
+  font-size: 19pt;
+  font-weight: 700;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+.rent-cover-details {
+  display: grid;
+  gap: 7mm;
+}
+.rent-cover-details div { display: grid; gap: 2mm; }
+.rent-cover-details span {
+  color: #788691;
+  font-size: 7pt;
+  font-weight: 700;
+  letter-spacing: .14em;
+}
+.rent-cover-details strong {
+  color: #273844;
+  font-size: 11pt;
+  font-weight: 600;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.rent-cover-footer {
+  border-top: 1px solid #e6ebef;
+  padding-top: 5mm;
+}
+
+/* ---------- Recibos: estrutura e disposição da primeira foto (canhoto + recibo) ---------- */
+.receipt-sheet {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: 8mm;
+  width: 182mm;
+  height: 267mm;
+  min-height: 267mm;
+  margin: 0 auto 24px;
+  padding: 0;
+  background: #fff;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 9pt;
+  line-height: 1.3;
+}
+.receipt {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: 36% 64%;
+  min-height: 0;
+  border: 1.2px solid #3c82a8;
+  border-radius: 0;
+  overflow: hidden;
+  break-inside: avoid;
+  color: #111;
+  background: #fff;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 9.5pt;
+  font-style: italic;
+  font-weight: 700;
+}
+.receipt .stub, .receipt .main {
+  position: relative;
+  min-width: 0;
+  padding: 3mm 2.5mm;
+  background: #fff;
+}
+.receipt .stub {
+  border-right: 1.2px solid #3c82a8;
+}
+.receipt .receipt-stub-line {
+  margin: 0 0 3.5mm;
+  color: #111;
+  font-size: 9.5pt;
+  font-style: italic;
+  font-weight: 800;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+.receipt .receipt-stub-value { font-size: 8.5pt; }
+.receipt .receipt-stub-value small { font-size: 7.5pt; font-weight: 700; }
+.receipt .receipt-signature { margin-top: 5mm; white-space: nowrap; }
+.receipt .main {
+  padding: 2.5mm 2.5mm 3mm;
+  padding-right: 27mm;
+}
+.receipt .main h2 {
+  margin: 0 0 5mm;
+  color: #111;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 10pt;
+  font-style: italic;
+  font-weight: 800;
+  letter-spacing: 0;
+  text-align: center;
+}
+.receipt .main p {
+  margin: 0 0 3.5mm;
+  color: #111;
+  font-size: 9.5pt;
+  font-style: italic;
+  font-weight: 800;
+  line-height: 1.35;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.receipt .receipt-main-name-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 3mm;
+  white-space: nowrap;
+}
+.receipt .receipt-main-name-row p {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: 9pt;
+  white-space: normal;
+}
+.receipt .receipt-main-name-row strong {
+  flex: 0 0 auto;
+  font-size: 8.5pt;
+  font-style: italic;
+  font-weight: 800;
+}
+.receipt .main .receipt-main-address { margin-bottom: 5mm; }
+.receipt .main .receipt-main-date { margin-top: 5mm; }
+.receipt .main .receipt-main-signature { margin-top: 2mm; white-space: nowrap; }
+.receipt-house {
+  position: absolute;
+  right: 3mm;
+  top: 40%;
+  width: 21mm;
+  height: 27mm;
+  object-fit: contain;
+  opacity: .78;
+}
+
+/* Print: cover is the first A4 page; receipt sheets follow, two receipts per page. */
+@page rent-cover {
+  size: A4;
+  margin: 15mm 14mm;
+  @bottom-center { content: none; }
+}
 @media print {
-  .rent-book-screen { page: rent-cover; min-height: 0 !important; padding: 0 !important; background: #fff !important; }
-  .rent-book-cover {
-    page: rent-cover; box-sizing: border-box; display: block; width: 182mm;
-    height: 82mm; min-height: 82mm; margin: 0 auto !important; padding: 3mm 8mm 4mm;
-    border: 1.2px solid #3c82a8 !important; border-radius: 0 !important;
-    box-shadow: none !important; break-inside: avoid; break-after: avoid-page; page-break-after: avoid;
+  .rent-book-screen {
+    min-height: 0 !important;
+    padding: 0 !important;
+    background: #fff !important;
+  }
+  .rent-book-front-cover {
+    page: rent-cover;
+    width: 182mm;
+    height: 267mm;
+    min-height: 267mm;
+    margin: 0 auto !important;
+    padding: 13mm 13mm 10mm;
+    border: 1px solid #d9e0e6 !important;
+    box-shadow: none !important;
+    break-after: page;
+    page-break-after: always;
+  }
+  .receipt-sheet {
+    width: 182mm;
+    height: 267mm;
+    min-height: 267mm;
+    margin: 0 auto !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+    break-inside: avoid;
+    break-after: page;
+    page-break-after: always;
+  }
+  .receipt {
+    min-height: 0;
+    border: 1.2px solid #3c82a8 !important;
+    break-inside: avoid;
   }
 }
