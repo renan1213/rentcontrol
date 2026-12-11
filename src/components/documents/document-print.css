@@ -51,102 +51,43 @@
 .receipt .meta { display: flex; gap: 12mm; margin-bottom: 3mm; }
 .receipt-house { position: absolute; right: 5mm; top: 38%; width: 22mm; height: auto; opacity: .75; }
 
-/* ---------- Capa/recibo: reprodução fiel do modelo enviado pelo usuário ---------- */
-.rent-book-screen {
-  background: #f1f2f4;
-}
+/* ---------- Recibo de aluguel: layout baseado na foto enviada ---------- */
+.rent-book-screen { background: #f1f2f4; }
 .rent-book-cover {
-  box-sizing: border-box;
-  display: block;
-  width: 182mm;
-  height: 65mm;
-  min-height: 65mm;
-  margin: 0 auto 24px;
-  padding: 3mm 9mm 4mm;
-  border: 1px solid #222;
-  border-radius: 0;
-  background: #fff;
-  box-shadow: 0 1px 5px rgba(0, 0, 0, 0.08);
-  color: #111;
-  font-family: Arial, Helvetica, sans-serif;
-  font-size: 12pt;
-  line-height: 1.35;
-  overflow: hidden;
+  box-sizing: border-box; display: block; width: 182mm; height: 82mm; min-height: 82mm;
+  margin: 0 auto 24px; padding: 3mm 8mm 4mm; border: 1.2px solid #3c82a8;
+  border-radius: 0; background: #fff; box-shadow: 0 1px 5px rgba(0,0,0,.08);
+  color: #111; font-family: Arial, Helvetica, sans-serif; font-size: 12pt;
+  line-height: 1.35; overflow: hidden;
 }
 .rent-book-cover h1 {
-  margin: 0 0 5mm;
-  padding: 0;
-  border: 0;
-  color: #111;
-  text-align: center;
-  font-family: Arial, Helvetica, sans-serif;
-  font-size: 15pt;
-  font-style: italic;
-  font-weight: 700;
-  letter-spacing: 0;
-  line-height: 1.2;
+  margin: 0 0 7mm; padding: 0; border: 0; color: #111; text-align: center;
+  font-family: Arial, Helvetica, sans-serif; font-size: 16pt; font-style: italic;
+  font-weight: 800; letter-spacing: 0; line-height: 1.2;
 }
-.rent-book-cover__body {
-  display: flex;
-  align-items: center;
-  gap: 5mm;
-  width: 100%;
-}
-.rent-book-cover__fields {
-  display: grid;
-  flex: 1 1 auto;
-  min-width: 0;
-  gap: 5mm;
-}
+.rent-book-cover__body { display: flex; align-items: center; gap: 4mm; width: 100%; }
+.rent-book-cover__fields { display: grid; flex: 1 1 auto; min-width: 0; gap: 6mm; }
 .rent-book-cover__fields p {
-  margin: 0;
-  padding: 0;
-  color: #111;
-  font-family: Arial, Helvetica, sans-serif;
-  font-size: 13pt;
-  font-style: italic;
-  font-weight: 700;
-  line-height: 1.35;
-  text-align: left;
-  overflow-wrap: anywhere;
+  margin: 0; padding: 0; color: #111; font-family: Arial, Helvetica, sans-serif;
+  font-size: 13.5pt; font-style: italic; font-weight: 800; line-height: 1.35;
+  text-align: left; overflow-wrap: anywhere;
 }
-.rent-book-cover__fields strong {
-  font-weight: 800;
-}
+.rent-book-cover__name-row { display: flex; align-items: baseline; justify-content: space-between; gap: 5mm; }
+.rent-book-cover__name-row .rent-book-cover__tenant { flex: 1 1 auto; }
+.rent-book-cover__name-row .rent-book-cover__amount { flex: 0 0 auto; white-space: nowrap; }
+.rent-book-cover__fields .rent-book-cover__address,
+.rent-book-cover__fields .rent-book-cover__date { font-size: 13.5pt; }
 .rent-book-cover__house {
-  display: block;
-  flex: 0 0 37mm;
-  width: 37mm;
-  height: 47mm;
-  object-fit: contain;
-  opacity: 0.95;
+  display: block; flex: 0 0 34mm; width: 34mm; height: 48mm;
+  object-fit: contain; opacity: .95;
 }
-@page rent-cover {
-  size: A4;
-  margin: 14mm;
-  @bottom-center { content: none; }
-}
+@page rent-cover { size: A4; margin: 14mm; @bottom-center { content: none; } }
 @media print {
-  .rent-book-screen {
-    page: rent-cover;
-    min-height: 0 !important;
-    padding: 0 !important;
-    background: #fff !important;
-  }
+  .rent-book-screen { page: rent-cover; min-height: 0 !important; padding: 0 !important; background: #fff !important; }
   .rent-book-cover {
-    page: rent-cover;
-    box-sizing: border-box;
-    display: block;
-    width: 182mm;
-    height: 65mm;
-    min-height: 65mm;
-    margin: 0 auto !important;
-    padding: 3mm 9mm 4mm;
-    border: 1px solid #222 !important;
-    border-radius: 0 !important;
-    box-shadow: none !important;
-    break-inside: avoid;
-    break-after: avoid-page;
-    page-break-after: avoid;
+    page: rent-cover; box-sizing: border-box; display: block; width: 182mm;
+    height: 82mm; min-height: 82mm; margin: 0 auto !important; padding: 3mm 8mm 4mm;
+    border: 1.2px solid #3c82a8 !important; border-radius: 0 !important;
+    box-shadow: none !important; break-inside: avoid; break-after: avoid-page; page-break-after: avoid;
   }
 }

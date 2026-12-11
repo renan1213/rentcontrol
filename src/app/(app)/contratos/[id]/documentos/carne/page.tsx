@@ -6,6 +6,7 @@ import { getContract } from "@/app/(app)/contratos/actions";
 import { createClient } from "@/lib/supabase/server";
 import { formatDateBR } from "@/lib/format/date";
 import { formatAddress, titleCase } from "@/lib/format/document-text";
+import { formatBRL } from "@/lib/format/currency";
 import { PrintButton } from "@/components/documents/print-button";
 import "@/components/documents/document-print.css";
 
@@ -36,7 +37,7 @@ export default async function RentBookPage({ params }: Props): Promise<JSX.Eleme
       <div className="document-toolbar mx-auto mb-5 flex max-w-[210mm] items-center justify-between gap-3">
         <div>
           <p className="text-sm font-semibold text-slate-900">Recibo de aluguel</p>
-          <p className="mt-0.5 text-xs text-slate-500">Capa de identificação da locação — uma folha.</p>
+          <p className="mt-0.5 text-xs text-slate-500">Identificação da locação em uma única folha.</p>
         </div>
         <PrintButton />
       </div>
@@ -46,9 +47,12 @@ export default async function RentBookPage({ params }: Props): Promise<JSX.Eleme
 
         <div className="rent-book-cover__body">
           <div className="rent-book-cover__fields">
-            <p><strong>NOME:</strong> {tenant.full_name}</p>
-            <p><strong>ENDEREÇO:</strong> {address}</p>
-            <p><strong>INICIO:</strong> {formatDateBR(contract.start_date)}</p>
+            <div className="rent-book-cover__name-row">
+              <p className="rent-book-cover__tenant">{tenant.full_name}</p>
+              <p className="rent-book-cover__amount">VALOR R$: {formatBRL(contract.rent_amount)}</p>
+            </div>
+            <p className="rent-book-cover__address">{address}</p>
+            <p className="rent-book-cover__date">DATA DE ENTRADA: {formatDateBR(contract.start_date)}</p>
           </div>
 
           <Image
