@@ -32,3 +32,9 @@ Reformulação Executive Premium da interface, com cadastro público, página de
 - Ajuste do layout principal, cabeçalhos de páginas, cards de indicadores, tabelas e campos de formulário.
 - A geração do carnê agora produz somente uma capa A4 com nome do inquilino, endereço do imóvel e data de entrada (início do contrato).
 - Mantida uma única testemunha no documento de contrato.
+
+## Refinamento minimalista e capa do carnê
+- Interface global simplificada com superfícies planas, menos sombras, bordas discretas e navegação mais leve.
+- Capa do carnê refeita em uma única folha A4, seguindo o modelo de referência enviado.
+- A capa exibe somente o título "RECIBO DE ALUGUEL", nome do inquilino, endereço do imóvel e data de início da locação.
+- Removidos telefone, valor, mês, vencimento, assinatura, parcelas e recibos duplicados da capa.

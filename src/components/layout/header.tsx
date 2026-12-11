@@ -43,11 +43,11 @@ export function Header({ userName, userEmail }: HeaderProps): JSX.Element {
                     onClick={() => setMenuOpen(false)}
                     className={`group flex min-h-10 items-center gap-3 rounded-lg px-3 text-[13px] font-medium transition-colors ${
                       active
-                        ? "bg-slate-900 text-white"
-                        : "text-slate-600 hover:bg-slate-100 hover:text-slate-950"
+                        ? "bg-slate-100 text-slate-950"
+                        : "text-slate-600 hover:bg-slate-50 hover:text-slate-950"
                     }`}
                   >
-                    <Icon className={`h-[17px] w-[17px] shrink-0 ${active ? "text-white" : "text-slate-400 group-hover:text-slate-700"}`} aria-hidden="true" />
+                    <Icon className={`h-[17px] w-[17px] shrink-0 ${active ? "text-slate-700" : "text-slate-400 group-hover:text-slate-700"}`} aria-hidden="true" />
                     <span>{item.label}</span>
                   </Link>
                 </li>
@@ -61,9 +61,9 @@ export function Header({ userName, userEmail }: HeaderProps): JSX.Element {
 
   return (
     <>
-      <aside className="fixed inset-y-0 left-0 z-40 hidden w-[248px] flex-col border-r border-slate-200 bg-white lg:flex">
+      <aside className="fixed inset-y-0 left-0 z-40 hidden w-[232px] flex-col border-r border-slate-200 bg-white lg:flex">
         <div className="flex h-[68px] items-center gap-3 border-b border-slate-100 px-6">
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-slate-950 text-white">
+          <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-slate-100 text-slate-700">
             <Building2 className="h-[18px] w-[18px]" aria-hidden="true" />
           </span>
           <span className="text-[15px] font-semibold tracking-tight text-slate-950">RentControl</span>
@@ -88,7 +88,7 @@ export function Header({ userName, userEmail }: HeaderProps): JSX.Element {
       <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur lg:hidden">
         <div className="flex h-14 items-center justify-between px-4">
           <Link href="/dashboard" className="flex items-center gap-2.5" aria-label="RentControl — Dashboard">
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-slate-950 text-white"><Building2 className="h-4 w-4" aria-hidden="true" /></span>
+            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-slate-100 text-slate-700"><Building2 className="h-4 w-4" aria-hidden="true" /></span>
             <span className="text-sm font-semibold tracking-tight text-slate-950">RentControl</span>
           </Link>
           <button type="button" className="flex h-9 w-9 items-center justify-center rounded-lg text-slate-600 hover:bg-slate-100" aria-label={menuOpen ? "Fechar menu" : "Abrir menu"} aria-expanded={menuOpen} aria-controls="menu-mobile" onClick={() => setMenuOpen((open) => !open)}>

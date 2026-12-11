@@ -41,37 +41,24 @@ export default async function RentBookPage({ params }: Props): Promise<JSX.Eleme
       </div>
 
       <article className="document-page rent-book-cover" aria-label="Capa do carnê de aluguel">
-        <div className="rent-book-cover__topline">
-          <span className="rent-book-cover__brand-mark" aria-hidden="true">RC</span>
-          <span className="rent-book-cover__brand">RENTCONTROL</span>
-          <span className="rent-book-cover__tag">LOCAÇÃO</span>
-        </div>
+        <header className="rent-book-cover__heading">
+          <h1>RECIBO DE ALUGUEL</h1>
+        </header>
 
-        <div className="rent-book-cover__content">
-          <p className="rent-book-cover__eyebrow">DOCUMENTO DO LOCATÁRIO</p>
-          <h1>CARNÊ DE<br />ALUGUEL</h1>
-          <p className="rent-book-cover__intro">Identificação da locação</p>
-
-          <div className="rent-book-cover__details">
-            <div className="rent-book-cover__field rent-book-cover__field--tenant">
-              <span>INQUILINO(A)</span>
-              <strong>{tenant.full_name}</strong>
-            </div>
-            <div className="rent-book-cover__field">
-              <span>ENDEREÇO DO IMÓVEL</span>
-              <strong>{address}</strong>
-            </div>
-            <div className="rent-book-cover__field rent-book-cover__field--date">
-              <span>DATA DE ENTRADA</span>
-              <strong>{formatDateBR(contract.start_date)}</strong>
-            </div>
+        <section className="rent-book-cover__details" aria-label="Dados do inquilino e da locação">
+          <div className="rent-book-cover__field">
+            <span>NOME</span>
+            <strong>{tenant.full_name}</strong>
           </div>
-        </div>
-
-        <footer className="rent-book-cover__footer">
-          <span>CONTROLE DE LOCAÇÃO</span>
-          <span>GUARDE ESTE CARNÊ</span>
-        </footer>
+          <div className="rent-book-cover__field">
+            <span>ENDEREÇO</span>
+            <strong>{address}</strong>
+          </div>
+          <div className="rent-book-cover__field">
+            <span>INÍCIO</span>
+            <strong>{formatDateBR(contract.start_date)}</strong>
+          </div>
+        </section>
       </article>
     </main>
   );

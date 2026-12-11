@@ -51,142 +51,73 @@
 .receipt .meta { display: flex; gap: 12mm; margin-bottom: 3mm; }
 .receipt-house { position: absolute; right: 5mm; top: 38%; width: 22mm; height: auto; opacity: .75; }
 
-/* ---------- Capa do carnê: uma única folha A4 ---------- */
+/* ---------- Capa do carnê: modelo simples em uma única folha A4 ---------- */
 .rent-book-cover {
-  position: relative;
+  page: rent-book;
+  box-sizing: border-box;
   display: flex;
-  min-height: 257mm;
+  width: 210mm;
+  min-height: 297mm;
   flex-direction: column;
-  justify-content: space-between;
-  overflow: hidden;
-  padding: 17mm 18mm 15mm;
-  border: 1px solid #e5e7eb;
-  border-radius: 3mm;
+  gap: 24mm;
+  padding: 22mm 20mm;
+  border: 1px solid #d9dee5;
+  border-radius: 0;
   background: #fff;
-  color: #111827;
+  color: #171a1f;
   font-family: Arial, Helvetica, sans-serif;
 }
-.rent-book-cover::before {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 5mm;
-  background: #172554;
-  content: "";
+.rent-book-cover__heading {
+  padding-bottom: 8mm;
+  border-bottom: 1px solid #d9dee5;
+  text-align: center;
 }
-.rent-book-cover__topline,
-.rent-book-cover__footer {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8mm;
-}
-.rent-book-cover__brand-mark {
-  display: inline-flex;
-  width: 12mm;
-  height: 12mm;
-  align-items: center;
-  justify-content: center;
-  border-radius: 3mm;
-  background: #172554;
-  color: #fff;
-  font-size: 12pt;
-  font-weight: 800;
-  letter-spacing: -.06em;
-}
-.rent-book-cover__brand {
-  margin-right: auto;
-  color: #172554;
-  font-size: 10pt;
-  font-weight: 800;
-  letter-spacing: .16em;
-}
-.rent-book-cover__tag {
-  border: 1px solid #dbe3ef;
-  border-radius: 99px;
-  padding: 2mm 4mm;
-  color: #475569;
-  font-size: 7pt;
-  font-weight: 700;
-  letter-spacing: .14em;
-}
-.rent-book-cover__content {
-  width: 100%;
-  max-width: 155mm;
-  margin: auto 0;
-  padding: 18mm 0;
-}
-.rent-book-cover__eyebrow {
-  margin: 0 0 5mm;
-  color: #64748b;
-  font-size: 8pt;
-  font-weight: 700;
-  letter-spacing: .2em;
-}
-.rent-book-cover h1 {
+.rent-book-cover__heading h1 {
   margin: 0;
-  color: #0f172a;
-  font-size: 34pt;
-  font-weight: 800;
-  letter-spacing: -.055em;
-  line-height: .98;
-}
-.rent-book-cover__intro {
-  margin: 7mm 0 13mm;
-  color: #64748b;
-  font-size: 11pt;
+  color: #171a1f;
+  font-size: 17pt;
+  font-weight: 700;
+  letter-spacing: .035em;
 }
 .rent-book-cover__details {
   display: grid;
-  gap: 8mm;
-  border-top: 1px solid #e2e8f0;
-  padding-top: 9mm;
+  gap: 15mm;
+  padding-top: 3mm;
 }
 .rent-book-cover__field {
   display: grid;
-  gap: 2mm;
+  gap: 3mm;
+  min-width: 0;
 }
 .rent-book-cover__field span {
-  color: #64748b;
-  font-size: 7pt;
+  color: #626b76;
+  font-size: 9pt;
   font-weight: 700;
-  letter-spacing: .14em;
+  letter-spacing: .08em;
 }
 .rent-book-cover__field strong {
-  color: #111827;
-  font-size: 13pt;
-  font-weight: 600;
-  line-height: 1.4;
+  color: #171a1f;
+  font-size: 15pt;
+  font-weight: 500;
+  line-height: 1.45;
   overflow-wrap: anywhere;
 }
-.rent-book-cover__field--tenant strong {
-  font-size: 18pt;
-  font-weight: 700;
-}
-.rent-book-cover__field--date strong {
-  font-size: 12pt;
-  font-weight: 600;
-}
-.rent-book-cover__footer {
-  border-top: 1px solid #e2e8f0;
-  padding-top: 5mm;
-  color: #94a3b8;
-  font-size: 7pt;
-  font-weight: 700;
-  letter-spacing: .13em;
+@page rent-book {
+  size: A4;
+  margin: 0;
 }
 @media print {
-  .rent-book-screen { padding: 0 !important; }
+  .rent-book-screen { padding: 0 !important; background: #fff !important; }
   .rent-book-cover {
-    width: 174mm;
-    min-height: 255mm;
-    margin: 0 auto !important;
-    border: 0;
-    border-radius: 0;
+    width: 210mm !important;
+    height: 297mm !important;
+    min-height: 297mm !important;
+    margin: 0 !important;
+    padding: 24mm 22mm !important;
+    border: 0 !important;
+    border-radius: 0 !important;
     box-shadow: none !important;
     break-after: avoid-page;
     page-break-after: avoid;
   }
-  .rent-book-cover + .rent-book-cover { display: none !important; }
 }
