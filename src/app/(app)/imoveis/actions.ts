@@ -46,6 +46,7 @@ async function requireUser(): Promise<{ id: string }> {
 
 export async function listPropertyOwners(): Promise<{ data: PropertyOwnerRow[]; error: string | null }> {
   try {
+    await requireUser();
     const supabase = await createClient();
     const { data, error } = await supabase
       .from("property_owners")
@@ -96,6 +97,7 @@ export async function listProperties(
   error: string | null;
 }> {
   try {
+    await requireUser();
     const supabase = await createClient();
     let query = supabase
       .from("properties")
@@ -137,6 +139,7 @@ export async function getProperty(
   error: string | null;
 }> {
   try {
+    await requireUser();
     const supabase = await createClient();
     const { data, error } = await supabase
       .from("properties")

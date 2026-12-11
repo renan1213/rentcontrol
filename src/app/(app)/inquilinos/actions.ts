@@ -1,4 +1,4 @@
-﻿"use server";
+"use server";
 
 import type { TenantRow, TenantStatus } from "@/lib/domain/types";
 
@@ -47,6 +47,7 @@ export async function listTenants(
   status?: string,
 ): Promise<{ data: TenantRow[]; error: string | null }> {
   try {
+    await requireUser();
     const supabase = await createClient();
     let query = supabase
       .from("tenants")
@@ -80,6 +81,7 @@ export async function getTenant(
   id: string,
 ): Promise<{ data: TenantRow | null; error: string | null }> {
   try {
+    await requireUser();
     const supabase = await createClient();
     const { data, error } = await supabase
       .from("tenants")

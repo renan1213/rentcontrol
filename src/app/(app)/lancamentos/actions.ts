@@ -106,9 +106,8 @@ export async function getEntry(kind: EntryKind, id: string): Promise<{ data: Ent
 }
 
 export async function listCategories(kind: EntryKind): Promise<CategoryOption[]> {
-  if (kind !== "revenue" && kind !== "expense") return [];
   try {
-    await requireUser(kind === "revenue" ? "/receitas" : "/despesas");
+    await requireUser("/lancamentos");
     const supabase = await createClient();
     const { data } = await supabase
       .from("financial_categories")
@@ -126,7 +125,7 @@ export async function listCategories(kind: EntryKind): Promise<CategoryOption[]>
 
 export async function listPropertyOptions(): Promise<PropertyOption[]> {
   try {
-    await requireUser("/imoveis");
+    await requireUser("/lancamentos");
     const supabase = await createClient();
     const { data } = await supabase.from("properties").select("id,title").order("title", { ascending: true }).limit(1000);
     return (data ?? []) as PropertyOption[];
@@ -174,7 +173,6 @@ export async function saveEntryAction(
   _prev: EntryFormState,
   formData: FormData,
 ): Promise<EntryFormState> {
-  if (kind !== "revenue" && kind !== "expense") return { error: "Tipo de lançamento inválido." };
   const c = ENTRY_CONFIG[kind];
   const description = normalizeRequiredText(formData.get("description"));
   const amountCents = parseMoneyToCents(String(formData.get("amount") ?? ""));
@@ -241,7 +239,6 @@ export async function saveEntryAction(
 }
 
 export async function deleteEntryAction(kind: EntryKind, entryId: string): Promise<void> {
-  if (kind !== "revenue" && kind !== "expense") redirect("/dashboard?erro=operacao-invalida");
   const c = ENTRY_CONFIG[kind];
   try {
     await requireUser(c.basePath);

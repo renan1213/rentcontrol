@@ -51,6 +51,7 @@ export async function listContractOptions(): Promise<{
   error: string | null;
 }> {
   try {
+    await requireUser();
     const supabase = await createClient();
     const [propertiesResult, tenantsResult] = await Promise.all([
       supabase.from("properties").select("id,title,status").order("title", { ascending: true }),
@@ -91,6 +92,7 @@ export async function listContracts(
   error: string | null;
 }> {
   try {
+    await requireUser();
     const supabase = await createClient();
     let query = supabase
       .from("contracts")
@@ -143,6 +145,7 @@ export async function getContract(
   error: string | null;
 }> {
   try {
+    await requireUser();
     const supabase = await createClient();
     const { data, error } = await supabase
       .from("contracts")

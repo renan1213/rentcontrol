@@ -94,6 +94,7 @@ export async function listOwnerProperties(
   ownerId: string,
 ): Promise<Array<{ id: string; title: string; city: string | null; state: string | null; status: "vacant" | "occupied" | "inactive" | "maintenance" }>> {
   try {
+    await requireUser("/proprietarios");
     const supabase = await createClient();
     const { data } = await supabase
       .from("properties")
