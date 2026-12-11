@@ -208,3 +208,26 @@
     page-break-before: auto !important;
   }
 }
+
+
+/* Ao imprimir o carnê, não imprimir a navegação do aplicativo.
+   O cabeçalho/menu do AppShell estava gerando a folha vazia antes da capa. */
+@media print {
+  body:has(.rent-book-screen) header,
+  body:has(.rent-book-screen) aside,
+  body:has(.rent-book-screen) a[href="#conteudo"] {
+    display: none !important;
+  }
+
+  body:has(.rent-book-screen) #conteudo {
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  body:has(.rent-book-screen) #conteudo > div {
+    width: 210mm !important;
+    max-width: 210mm !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+}
