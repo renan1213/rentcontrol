@@ -122,23 +122,11 @@ export default async function RentBookPage({ params }: Props): Promise<JSX.Eleme
       <div className="document-toolbar mx-auto mb-4 flex max-w-[210mm] items-center justify-between gap-3">
         <div>
           <p className="text-sm font-semibold text-slate-900">Carnê de aluguel</p>
-          <p className="mt-0.5 text-xs text-slate-500">1 capa + 12 recibos anuais, com 2 recibos por folha. A impressão não registra pagamentos.</p>
+          <p className="mt-0.5 text-xs text-slate-500">12 recibos anuais, com 2 recibos por folha. A impressão não registra pagamentos.</p>
         </div>
         <PrintButton />
       </div>
 
-      <section className="document-page rent-book-front-cover" aria-label="Capa do carnê">
-        <div className="rent-cover-identity">
-          <p className="rent-cover-label">CARNÊ DE ALUGUEL</p>
-          <h2>{tenant.full_name}</h2>
-          <div className="rent-cover-details">
-            <div>
-              <span>ENDEREÇO</span>
-              <strong>{address}</strong>
-            </div>
-          </div>
-        </div>
-      </section>
 
       {sheets.map((sheet, index) => (
         <section className="document-page receipt-sheet" key={index} aria-label={`Folha de recibos ${index + 1}`}>
