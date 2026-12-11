@@ -151,3 +151,8 @@ Antes de usar a geração de documentos em um ambiente Supabase, aplique `supaba
 - O documento é preparado para impressão pelo navegador; selecione **Salvar como PDF** na janela de impressão.
 - Os dados documentais complementares devem ser preenchidos nos cadastros de proprietários, inquilinos e contratos antes de emitir o contrato definitivo.
 - O texto das cláusulas foi transcrito do modelo fornecido; divergências internas do modelo original devem ser revisadas pelas partes e por assessoria jurídica antes de assinar.
+
+
+### Proprietários pessoa física e jurídica
+
+O cadastro de proprietários aceita pessoa física (CPF) e pessoa jurídica (CNPJ). Para empresas, o CNPJ pode ser consultado pela BrasilAPI (`/api/cnpj/v1/{cnpj}`) para sugerir razão social, endereço e contatos; os dados retornados devem ser conferidos pelo usuário antes de salvar. A consulta depende de conexão e disponibilidade do serviço externo; o preenchimento manual continua disponível. O tipo de pessoa e o endereço empresarial são armazenados em `property_owners.document_data`, sem exigir nova migration.

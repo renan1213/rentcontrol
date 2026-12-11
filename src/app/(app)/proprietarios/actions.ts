@@ -17,9 +17,10 @@ export type OwnerListRow = PropertyOwnerRow & { properties_count: number };
 const OWNER_COLUMNS = "id,user_id,full_name,document,email,phone,notes,document_data,is_active,created_at,updated_at";
 
 function validate(formData: FormData):
-  | { ok: true; values: { full_name: string; document: string | null; email: string | null; phone: string | null; notes: string | null; is_active: boolean } }
+  | { ok: true; values: { full_name: string; document: string | null; email: string | null; phone: string | null; notes: string | null; is_active: boolean; person_type: "individual" | "company" } }
   | { ok: false; error: string } {
   const fullName = normalizeRequiredText(formData.get("full_name"));
+  const personType = formData.get("person_type") === "company" ? "company" : "individual";
   const document = normalizeOptionalText(formData.get("document"));
   const email = normalizeOptionalText(formData.get("email"));
   const phone = normalizeOptionalText(formData.get("phone"));
@@ -27,11 +28,14 @@ function validate(formData: FormData):
   if (!fullName) return { ok: false, error: "Informe o nome do proprietário." };
   if (fullName.length > 200) return { ok: false, error: "O nome deve ter no máximo 200 caracteres." };
   if (document && document.length > 30) return { ok: false, error: "O documento deve ter no máximo 30 caracteres." };
+  if (personType === "company" && (!document || document.replace(/[^0-9a-z]/gi, "").length !== 14)) {
+    return { ok: false, error: "Informe um CNPJ válido com 14 dígitos para a empresa." };
+  }
   if (email && !isValidEmail(email)) return { ok: false, error: "Informe um e-mail válido." };
   if (phone && phone.length > 30) return { ok: false, error: "O telefone deve ter no máximo 30 caracteres." };
   if (notes && notes.length > 2000) return { ok: false, error: "As observações devem ter no máximo 2000 caracteres." };
   const is_active = formData.get("is_active") !== "inactive";
-  return { ok: true, values: { full_name: fullName, document, email, phone, notes, is_active } };
+  return { ok: true, values: { full_name: fullName, document, email, phone, notes, is_active, person_type: personType } };
 }
 
 export async function listOwners(
@@ -114,7 +118,23 @@ export async function createOwnerAction(_prev: OwnerFormState, formData: FormDat
     const supabase = await createClient();
     const { data, error } = await supabase
       .from("property_owners")
-      .insert({ user_id: user.id, ...parsed.values, document_data: Object.fromEntries(["rg","nationality","marital_status","profession","address"].map((key) => [key, normalizeOptionalText(formData.get(`document_${key}`)) ?? ""])) })
+      .insert({
+        user_id: user.id,
+        full_name: parsed.values.full_name,
+        document: parsed.values.document,
+        email: parsed.values.email,
+        phone: parsed.values.phone,
+        notes: parsed.values.notes,
+        is_active: parsed.values.is_active,
+        document_data: {
+          person_type: parsed.values.person_type,
+          rg: normalizeOptionalText(formData.get("document_rg")) ?? "",
+          nationality: normalizeOptionalText(formData.get("document_nationality")) ?? "",
+          marital_status: normalizeOptionalText(formData.get("document_marital_status")) ?? "",
+          profession: normalizeOptionalText(formData.get("document_profession")) ?? "",
+          address: normalizeOptionalText(formData.get("document_address")) ?? "",
+        },
+      })
       .select("id")
       .single();
     if (error || !data) {
@@ -137,7 +157,22 @@ export async function updateOwnerAction(ownerId: string, _prev: OwnerFormState, 
   try {
     await requireUser("/proprietarios");
     const supabase = await createClient();
-    const { error } = await supabase.from("property_owners").update({ ...parsed.values, document_data: Object.fromEntries(["rg","nationality","marital_status","profession","address"].map((key) => [key, normalizeOptionalText(formData.get(`document_${key}`)) ?? ""])) }).eq("id", ownerId);
+    const { error } = await supabase.from("property_owners").update({
+        full_name: parsed.values.full_name,
+        document: parsed.values.document,
+        email: parsed.values.email,
+        phone: parsed.values.phone,
+        notes: parsed.values.notes,
+        is_active: parsed.values.is_active,
+        document_data: {
+          person_type: parsed.values.person_type,
+          rg: normalizeOptionalText(formData.get("document_rg")) ?? "",
+          nationality: normalizeOptionalText(formData.get("document_nationality")) ?? "",
+          marital_status: normalizeOptionalText(formData.get("document_marital_status")) ?? "",
+          profession: normalizeOptionalText(formData.get("document_profession")) ?? "",
+          address: normalizeOptionalText(formData.get("document_address")) ?? "",
+        },
+      }).eq("id", ownerId);
     if (error) {
       logSupabaseError("updateOwnerAction", error);
       return { error: "Não foi possível atualizar o proprietário. Verifique os dados e tente novamente." };

@@ -65,6 +65,8 @@ export default async function ContractDocumentPage({ params }: Props): Promise<J
   };
 
   const locadorNome = owner ? owner.full_name.toUpperCase() : null;
+  const ownerIsCompany = val(od, "person_type") === "company"
+    || (owner?.document?.replace(/\D/g, "").length ?? 0) === 14;
   const locatarioNome = locatario.full_name.toUpperCase();
   const address = formatAddress(property) || titleCase(property.title);
   const guarantee = val(cd, "guarantee_type", "none");
@@ -77,10 +79,19 @@ export default async function ContractDocumentPage({ params }: Props): Promise<J
   const locadorClause = (
     <>
       <strong>{locadorNome ?? fill("Locador (vincule um proprietário ao imóvel)", "")}</strong>,{" "}
-      {val(od, "nationality", "brasileiro(a)")}, {fill("Estado civil do locador", val(od, "marital_status"))},{" "}
-      {fill("Profissão do locador", val(od, "profession"))}, portador(a) do RG nº {fill("RG do locador", val(od, "rg"))},
-      inscrito(a) no CPF sob nº {fill("CPF do locador", formatCpfCnpj(owner?.document))}, residente e domiciliado(a) na{" "}
-      {fill("Endereço do locador", val(od, "address"))}.
+      {ownerIsCompany ? (
+        <>
+          pessoa jurídica, inscrita no CNPJ sob nº {fill("CNPJ do locador", formatCpfCnpj(owner?.document))}, com sede em{" "}
+          {fill("Endereço da empresa locadora", val(od, "address"))}.
+        </>
+      ) : (
+        <>
+          {val(od, "nationality", "brasileiro(a)")}, {fill("Estado civil do locador", val(od, "marital_status"))},{" "}
+          {fill("Profissão do locador", val(od, "profession"))}, portador(a) do RG nº {fill("RG do locador", val(od, "rg"))},
+          inscrito(a) no CPF sob nº {fill("CPF do locador", formatCpfCnpj(owner?.document))}, residente e domiciliado(a) na{" "}
+          {fill("Endereço do locador", val(od, "address"))}.
+        </>
+      )}
     </>
   );
   const locatarioClause = (
@@ -202,7 +213,7 @@ export default async function ContractDocumentPage({ params }: Props): Promise<J
         <p className="doc-date">{signCity || <span className="doc-blank" />}, {longDateBR(today)}.</p>
 
         <div className="signatures">
-          <div className="signature-line"><strong>LOCADOR</strong><small>{locadorNome ?? ""}</small><small>CPF: {formatCpfCnpj(owner?.document) || "____________________"}</small></div>
+          <div className="signature-line"><strong>LOCADOR</strong><small>{locadorNome ?? ""}</small><small>{ownerIsCompany ? "CNPJ" : "CPF"}: {formatCpfCnpj(owner?.document) || "____________________"}</small></div>
           <div className="signature-line"><strong>LOCATÁRIO</strong><small>{locatarioNome}</small><small>CPF: {formatCpfCnpj(locatario.document) || "____________________"}</small></div>
           <div className="signature-line"><strong>TESTEMUNHA</strong><small>Nome:</small><small>CPF:</small></div>
         </div>

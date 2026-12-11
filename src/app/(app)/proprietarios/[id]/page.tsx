@@ -49,7 +49,9 @@ export default async function ProprietarioDetalhePage({ params, searchParams }: 
         <article className="card card-pad lg:col-span-2">
           <h2 className="text-sm font-semibold text-foreground">Informações</h2>
           <dl className="mt-4 grid gap-4 sm:grid-cols-2">
-            <div><dt className="kbd-label">Documento</dt><dd className="mt-1 text-sm text-foreground">{data.document ?? "—"}</dd></div>
+            <div><dt className="kbd-label">{data.document_data?.person_type === "company" || (data.document?.replace(/\D/g, "").length ?? 0) === 14 ? "CNPJ" : "CPF"}</dt><dd className="mt-1 text-sm text-foreground">{data.document ?? "—"}</dd></div>
+            <div><dt className="kbd-label">Tipo</dt><dd className="mt-1 text-sm text-foreground">{data.document_data?.person_type === "company" || (data.document?.replace(/\D/g, "").length ?? 0) === 14 ? "Pessoa jurídica" : "Pessoa física"}</dd></div>
+            <div className="sm:col-span-2"><dt className="kbd-label">Endereço</dt><dd className="mt-1 text-sm text-foreground">{data.document_data?.address || "—"}</dd></div>
             <div><dt className="kbd-label">Situação</dt><dd className="mt-1 text-sm text-foreground">{data.is_active ? "Ativo" : "Inativo"}</dd></div>
             <div><dt className="kbd-label">E-mail</dt><dd className="mt-1 text-sm text-foreground">{data.email ?? "—"}</dd></div>
             <div><dt className="kbd-label">Telefone</dt><dd className="mt-1 text-sm text-foreground">{data.phone ?? "—"}</dd></div>
