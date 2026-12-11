@@ -1,4 +1,5 @@
 import type { JSX } from "react";
+import Image from "next/image";
 import { notFound } from "next/navigation";
 import { connection } from "next/server";
 import { getContract } from "@/app/(app)/contratos/actions";
@@ -35,30 +36,31 @@ export default async function RentBookPage({ params }: Props): Promise<JSX.Eleme
       <div className="document-toolbar mx-auto mb-5 flex max-w-[210mm] items-center justify-between gap-3">
         <div>
           <p className="text-sm font-semibold text-slate-900">Capa do carnê</p>
-          <p className="mt-0.5 text-xs text-slate-500">Uma folha com os dados principais da locação.</p>
+          <p className="mt-0.5 text-xs text-slate-500">Modelo de identificação em uma única folha.</p>
         </div>
         <PrintButton />
       </div>
 
       <article className="document-page rent-book-cover" aria-label="Capa do carnê de aluguel">
-        <header className="rent-book-cover__heading">
-          <h1>RECIBO DE ALUGUEL</h1>
-        </header>
+        <h1>RECIBO DE ALUGUEL</h1>
 
-        <section className="rent-book-cover__details" aria-label="Dados do inquilino e da locação">
-          <div className="rent-book-cover__field">
-            <span>NOME</span>
-            <strong>{tenant.full_name}</strong>
+        <div className="rent-book-cover__body">
+          <div className="rent-book-cover__fields">
+            <p><strong>NOME:</strong> {tenant.full_name}</p>
+            <p><strong>ENDEREÇO:</strong> {address}</p>
+            <p><strong>INICIO:</strong> {formatDateBR(contract.start_date)}</p>
           </div>
-          <div className="rent-book-cover__field">
-            <span>ENDEREÇO</span>
-            <strong>{address}</strong>
-          </div>
-          <div className="rent-book-cover__field">
-            <span>INÍCIO</span>
-            <strong>{formatDateBR(contract.start_date)}</strong>
-          </div>
-        </section>
+
+          <Image
+            className="rent-book-cover__house"
+            src="/images/rent-cover-house.gif"
+            alt=""
+            width={660}
+            height={880}
+            unoptimized
+            aria-hidden="true"
+          />
+        </div>
       </article>
     </main>
   );

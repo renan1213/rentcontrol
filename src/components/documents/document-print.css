@@ -51,73 +51,97 @@
 .receipt .meta { display: flex; gap: 12mm; margin-bottom: 3mm; }
 .receipt-house { position: absolute; right: 5mm; top: 38%; width: 22mm; height: auto; opacity: .75; }
 
-/* ---------- Capa do carnê: modelo simples em uma única folha A4 ---------- */
+/* ---------- Capa do carnê: reprodução do modelo enviado ---------- */
+.rent-book-screen {
+  background: #f1f2f4;
+}
 .rent-book-cover {
-  page: rent-book;
   box-sizing: border-box;
-  display: flex;
-  width: 210mm;
-  min-height: 297mm;
-  flex-direction: column;
-  gap: 24mm;
-  padding: 22mm 20mm;
-  border: 1px solid #d9dee5;
+  width: 174mm;
+  min-height: 72mm;
+  height: 72mm;
+  margin: 0 auto 24px;
+  padding: 5mm 10mm;
+  border: 1px solid #222;
   border-radius: 0;
   background: #fff;
-  color: #171a1f;
+  box-shadow: 0 1px 5px rgba(0, 0, 0, 0.08);
+  color: #111;
   font-family: Arial, Helvetica, sans-serif;
+  font-size: 12pt;
+  line-height: 1.35;
+  overflow: hidden;
 }
-.rent-book-cover__heading {
-  padding-bottom: 8mm;
-  border-bottom: 1px solid #d9dee5;
+.rent-book-cover h1 {
+  margin: 0 0 6mm;
   text-align: center;
-}
-.rent-book-cover__heading h1 {
-  margin: 0;
-  color: #171a1f;
-  font-size: 17pt;
-  font-weight: 700;
-  letter-spacing: .035em;
-}
-.rent-book-cover__details {
-  display: grid;
-  gap: 15mm;
-  padding-top: 3mm;
-}
-.rent-book-cover__field {
-  display: grid;
-  gap: 3mm;
-  min-width: 0;
-}
-.rent-book-cover__field span {
-  color: #626b76;
-  font-size: 9pt;
-  font-weight: 700;
-  letter-spacing: .08em;
-}
-.rent-book-cover__field strong {
-  color: #171a1f;
+  font-family: Arial, Helvetica, sans-serif;
   font-size: 15pt;
-  font-weight: 500;
-  line-height: 1.45;
+  line-height: 1.2;
+  font-style: italic;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.rent-book-cover__body {
+  display: flex;
+  align-items: center;
+  gap: 5mm;
+}
+.rent-book-cover__fields {
+  display: grid;
+  flex: 1 1 auto;
+  min-width: 0;
+  gap: 5mm;
+}
+.rent-book-cover__fields p {
+  margin: 0;
+  color: #111;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 13pt;
+  font-style: italic;
+  font-weight: 700;
+  line-height: 1.35;
   overflow-wrap: anywhere;
 }
-@page rent-book {
+.rent-book-cover__fields strong {
+  font-weight: 800;
+}
+.rent-book-cover__house {
+  display: block;
+  flex: 0 0 38mm;
+  width: 38mm;
+  height: 48mm;
+  object-fit: contain;
+  opacity: 0.9;
+}
+@page rent-cover {
   size: A4;
-  margin: 0;
+  margin: 15mm 18mm;
 }
 @media print {
-  .rent-book-screen { padding: 0 !important; background: #fff !important; }
+  .rent-book-screen {
+    page: rent-cover;
+    padding: 0 !important;
+    background: #fff !important;
+  }
   .rent-book-cover {
-    width: 210mm !important;
-    height: 297mm !important;
-    min-height: 297mm !important;
-    margin: 0 !important;
-    padding: 24mm 22mm !important;
-    border: 0 !important;
+    page: rent-cover;
+    box-sizing: border-box;
+    width: 174mm;
+    height: 72mm;
+    min-height: 72mm;
+    margin: 0 auto !important;
+    padding: 5mm 10mm;
+    border: 1px solid #222 !important;
     border-radius: 0 !important;
     box-shadow: none !important;
     break-after: avoid-page;
     page-break-after: avoid;
+  }
+  .rent-book-cover h1 {
+    margin-bottom: 6mm;
+  }
+  .rent-book-cover + .rent-book-cover {
+    display: none !important;
   }
 }
