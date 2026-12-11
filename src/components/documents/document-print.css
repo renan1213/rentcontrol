@@ -198,3 +198,13 @@
     page-break-inside: avoid !important;
   }
 }
+
+
+/* Carnê: evita duas quebras consecutivas entre a capa e a primeira folha de recibos.
+   A quebra é controlada pelo break-after da capa/folha anterior. */
+@media print {
+  .rent-book-screen > .document-page + .document-page {
+    break-before: auto !important;
+    page-break-before: auto !important;
+  }
+}
