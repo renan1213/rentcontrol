@@ -96,23 +96,24 @@ export default async function RentBookPage({ params }: Props): Promise<JSX.Eleme
   const address = formatAddress(property) || titleCase(property.title);
   const city = titleCase(property.city) || "São Benedito";
   const start = new Date(`${contract.start_date}T12:00:00`);
-  const end = contract.end_date ? new Date(`${contract.end_date}T12:00:00`) : new Date(start.getFullYear() + 1, start.getMonth(), start.getDate() - 1);
   const periods: Period[] = [];
-  let cursor = new Date(start.getFullYear(), start.getMonth(), 1);
-  const last = new Date(end.getFullYear(), end.getMonth(), 1);
 
-  while (cursor <= last && periods.length < 120) {
-    const due = dueDate(cursor.getFullYear(), cursor.getMonth(), contract.due_day);
+  // O carnê tem exatamente 12 competências, começando no mês de entrada.
+  for (let index = 0; index < 12; index += 1) {
+    const monthDate = new Date(start.getFullYear(), start.getMonth() + index, 1);
+    const due = dueDate(monthDate.getFullYear(), monthDate.getMonth(), contract.due_day);
     periods.push({
-      month: `${months[cursor.getMonth()]} / ${cursor.getFullYear()}`,
+      month: `${months[monthDate.getMonth()]} / ${monthDate.getFullYear()}`,
       due: formatDateBR(dateISO(due)),
       year: String(due.getFullYear()),
     });
-    cursor = new Date(cursor.getFullYear(), cursor.getMonth() + 1, 1);
   }
 
+  // Dois recibos por folha: 12 meses resultam em 6 folhas de recibos.
   const sheets: Period[][] = [];
-  for (let i = 0; i < periods.length; i += 2) sheets.push(periods.slice(i, i + 2));
+  for (let index = 0; index < periods.length; index += 2) {
+    sheets.push(periods.slice(index, index + 2));
+  }
 
   const amount = formatBRL(contract.rent_amount);
   const amountWords = currencyToWords(contract.rent_amount);
@@ -122,52 +123,21 @@ export default async function RentBookPage({ params }: Props): Promise<JSX.Eleme
       <div className="document-toolbar mx-auto mb-4 flex max-w-[210mm] items-center justify-between gap-3">
         <div>
           <p className="text-sm font-semibold text-slate-900">Carnê de aluguel</p>
-          <p className="mt-0.5 text-xs text-slate-500">Capa do inquilino e {periods.length} recibos. A impressão não registra pagamentos.</p>
+          <p className="mt-0.5 text-xs text-slate-500">1 capa + 12 recibos anuais, com 2 recibos por folha. A impressão não registra pagamentos.</p>
         </div>
         <PrintButton />
       </div>
 
       <section className="document-page rent-book-front-cover" aria-label="Capa do carnê">
-        <div className="rent-cover-topline">
-          <span className="rent-cover-brand">RENTCONTROL</span>
-          <span className="rent-cover-kicker">CONTROLE DE LOCAÇÃO</span>
-        </div>
-        <div className="rent-cover-hero">
-          <div className="rent-cover-copy">
-            <p className="rent-cover-overline">DOCUMENTO DO LOCATÁRIO</p>
-            <h1>Carnê de<br />Aluguel</h1>
-            <p className="rent-cover-subtitle">Organização e tranquilidade para sua locação.</p>
-          </div>
-          <Image
-            src="/images/rent-cover-house.gif"
-            alt=""
-            width={660}
-            height={880}
-            unoptimized
-            className="rent-cover-house"
-          />
-        </div>
         <div className="rent-cover-identity">
-          <p className="rent-cover-label">ESTE CARNÊ PERTENCE A</p>
+          <p className="rent-cover-label">CARNÊ DE ALUGUEL</p>
           <h2>{tenant.full_name}</h2>
           <div className="rent-cover-details">
             <div>
-              <span>IMÓVEL</span>
+              <span>ENDEREÇO</span>
               <strong>{address}</strong>
             </div>
-            <div>
-              <span>INÍCIO DA LOCAÇÃO</span>
-              <strong>{formatDateBR(contract.start_date)}</strong>
-            </div>
-            <div>
-              <span>VALOR MENSAL</span>
-              <strong>{amount}</strong>
-            </div>
           </div>
-        </div>
-        <div className="rent-cover-footer">
-          <span>RECIBOS DE ALUGUEL</span>
-          <span>GUARDE ESTE CARNÊ</span>
         </div>
       </section>
 
