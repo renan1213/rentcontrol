@@ -23,7 +23,13 @@ export default async function CadastroPage(): Promise<JSX.Element> {
         </p>
       </div>
 
-      <CadastroForm />
+      {process.env.ALLOW_PUBLIC_SIGNUP === "true" ? (
+        <CadastroForm />
+      ) : (
+        <div className="alert alert-info" role="status">
+          O cadastro público está temporariamente desativado enquanto o acesso seguro de novas organizações é preparado. Entre em contato com o administrador para solicitar acesso.
+        </div>
+      )}
     </div>
   );
 }

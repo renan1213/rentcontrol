@@ -43,14 +43,14 @@ export function StatCard({
   }
 
   return (
-    <article className="card card-hover animate-in p-5" style={{ "--i": index } as React.CSSProperties}>
+    <article className="card card-hover animate-in p-5 sm:p-[1.35rem]" style={{ "--i": index } as React.CSSProperties}>
       <div className="flex items-start justify-between gap-3">
         <p className="text-[13px] font-medium text-muted">{label}</p>
-        <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg ${toneClass[tone]}`} aria-hidden="true">
+        <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-xl ${toneClass[tone]}`} aria-hidden="true">
           {icon}
         </span>
       </div>
-      <p className="mt-3 text-2xl font-semibold tracking-tight text-foreground">
+      <p className="mt-4 text-[1.7rem] font-semibold tracking-[-0.045em] text-slate-950">
         <AnimatedNumber value={value} format={format} />
       </p>
       <div className="mt-2 flex min-h-5 flex-wrap items-center gap-x-2 text-xs">

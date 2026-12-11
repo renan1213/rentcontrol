@@ -198,13 +198,12 @@ export default async function ContractDocumentPage({ params }: Props): Promise<J
         <p className="doc-sub"><strong>a)</strong> Fica estipulado entre as partes contratantes que o valor da cláusula penal será ajustado toda vez que ocorrer alteração do valor do aluguel, ficando sempre respeitada igual proporcionalidade, reajustamento esse que será automático, bem como seu pagamento não exime, no caso de rescisão, a obrigação do pagamento dos aluguéis e dos danos ocasionados no imóvel locado;</p>
         <p className="doc-sub"><strong>b)</strong> As partes contratantes elegem o foro da situação do imóvel, quaisquer que sejam os seus domicílios, para dirimir quaisquer dúvidas ou litígios oriundos do presente contrato.</p>
 
-        <p className="doc-closing">E, por estarem justos e contratados, assinam o presente instrumento em 2 (duas) vias de igual teor, na presença das testemunhas abaixo.</p>
+        <p className="doc-closing">E, por estarem justos e contratados, assinam o presente instrumento em 2 (duas) vias de igual teor, na presença da testemunha abaixo.</p>
         <p className="doc-date">{signCity || <span className="doc-blank" />}, {longDateBR(today)}.</p>
 
         <div className="signatures">
           <div className="signature-line"><strong>LOCADOR</strong><small>{locadorNome ?? ""}</small><small>CPF: {formatCpfCnpj(owner?.document) || "____________________"}</small></div>
           <div className="signature-line"><strong>LOCATÁRIO</strong><small>{locatarioNome}</small><small>CPF: {formatCpfCnpj(locatario.document) || "____________________"}</small></div>
-          <div className="signature-line"><strong>TESTEMUNHA</strong><small>Nome:</small><small>CPF:</small></div>
           <div className="signature-line"><strong>TESTEMUNHA</strong><small>Nome:</small><small>CPF:</small></div>
         </div>
       </article>

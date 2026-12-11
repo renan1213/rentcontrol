@@ -33,6 +33,12 @@ function getFeedbackMessage(code?: string): string | null {
   if (code === "sessao-invalida") {
     return "Sua sessão de redefinição não é válida. Solicite um novo link de recuperação.";
   }
+  if (code === "conta-desativada") {
+    return "Esta conta está desativada. Entre em contato com o administrador.";
+  }
+  if (code === "perfil-indisponivel") {
+    return "Não foi possível validar seu perfil de acesso. Tente novamente ou contate o administrador.";
+  }
   return null;
 }
 
@@ -58,7 +64,7 @@ export default async function LoginPage({ searchParams }: LoginPageProps): Promi
         </p>
       ) : null}
 
-      <LoginForm redirectTo={redirectTo} />
+      <LoginForm redirectTo={redirectTo} allowSignup={process.env.ALLOW_PUBLIC_SIGNUP === "true"} />
     </div>
   );
 }

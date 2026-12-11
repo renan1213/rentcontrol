@@ -1,32 +1,14 @@
 "use server";
 
-import { headers } from "next/headers";
-
 import type { SupabaseClient } from "@supabase/supabase-js";
 
 import { createClient } from "@/lib/supabase/server";
+import { getCanonicalAppOrigin } from "@/lib/auth/origin";
 
 export type RecoverFormState = {
   status: "idle" | "success" | "error";
   message: string | null;
 };
-
-async function getOrigin(): Promise<string> {
-  const hdrs = await headers();
-  const origin = hdrs.get("origin");
-  if (origin) {
-    return origin;
-  }
-
-  const host = hdrs.get("x-forwarded-host") ?? hdrs.get("host");
-  const protocol = hdrs.get("x-forwarded-proto") ?? "https";
-
-  if (host) {
-    return `${protocol}://${host}`;
-  }
-
-  return "http://localhost:3000";
-}
 
 export async function requestPasswordResetAction(
   _previousState: RecoverFormState,
@@ -48,7 +30,11 @@ export async function requestPasswordResetAction(
     };
   }
 
-  const origin = await getOrigin();
+  const origin = getCanonicalAppOrigin();
+  if (!origin) {
+    return { status: "error", message: "A recuperação de senha está temporariamente indisponível. Tente novamente mais tarde." };
+  }
+
   const { error } = await supabase.auth.resetPasswordForEmail(email, {
     redirectTo: `${origin}/auth/callback?next=/redefinir-senha`,
   });

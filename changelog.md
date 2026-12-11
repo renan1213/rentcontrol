@@ -25,3 +25,10 @@ Reformulação Executive Premium da interface, com cadastro público, página de
 
 - **Identidade Executive Premium com navegação horizontal no header** em `src/app/globals.css`, `src/components/layout/header.tsx`, `src/lib/navigation.ts` e `public/images/dashboard-hero.png` (navy `#070F18`, dourado `#81663B`, superfícies `#F9F9F9`, contraste AA).
 - **Bump de versão** de `0.1.0` para `0.3.0`.
+
+## Atualização visual e capa do carnê
+
+- Refinamento da identidade visual com superfícies mais limpas, hierarquia tipográfica e espaçamento consistente.
+- Ajuste do layout principal, cabeçalhos de páginas, cards de indicadores, tabelas e campos de formulário.
+- A geração do carnê agora produz somente uma capa A4 com nome do inquilino, endereço do imóvel e data de entrada (início do contrato).
+- Mantida uma única testemunha no documento de contrato.

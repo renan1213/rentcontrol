@@ -30,9 +30,10 @@ function SubmitButton(): JSX.Element {
 
 type LoginFormProps = {
   redirectTo: string;
+  allowSignup?: boolean;
 };
 
-export function LoginForm({ redirectTo }: LoginFormProps): JSX.Element {
+export function LoginForm({ redirectTo, allowSignup = false }: LoginFormProps): JSX.Element {
   const [state, formAction] = useActionState(loginAction, initialState);
   const recoverHref =
     redirectTo && redirectTo !== "/dashboard"
@@ -85,12 +86,12 @@ export function LoginForm({ redirectTo }: LoginFormProps): JSX.Element {
         </Link>
       </div>
 
-      <p className="text-center text-sm text-muted">
-        Ainda não tem conta?{" "}
-        <Link href="/cadastro" className="font-medium text-accent hover:underline">
-          Cadastre-se
-        </Link>
-      </p>
+      {allowSignup ? (
+        <p className="text-center text-sm text-muted">
+          Ainda não tem conta?{" "}
+          <Link href="/cadastro" className="font-medium text-accent hover:underline">Cadastre-se</Link>
+        </p>
+      ) : null}
     </form>
   );
 }

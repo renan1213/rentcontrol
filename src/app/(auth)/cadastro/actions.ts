@@ -4,6 +4,7 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 
 import { normalizeOptionalText, normalizeRequiredText } from "@/lib/format/text";
 import { createClient } from "@/lib/supabase/server";
+import { getCanonicalAppOrigin } from "@/lib/auth/origin";
 
 export type SignupField =
   | "fullName"
@@ -18,29 +19,6 @@ export type SignupFormState = {
   message: string | null;
   fieldErrors: Partial<Record<SignupField, string>>;
 };
-
-function getAppOrigin(): string | null {
-  const configured = process.env.NEXT_PUBLIC_APP_URL?.trim();
-  if (!configured) {
-    return null;
-  }
-
-  let parsed: URL;
-  try {
-    parsed = new URL(configured);
-  } catch {
-    return null;
-  }
-
-  const isLocalhost =
-    parsed.protocol === "http:" &&
-    (parsed.hostname === "localhost" || parsed.hostname === "127.0.0.1");
-  if (parsed.protocol !== "https:" && !isLocalhost) {
-    return null;
-  }
-
-  return parsed.origin;
-}
 
 function signupErrorMessage(code?: string): string {
   if (code === "email_address_invalid" || code === "validation_failed") {
@@ -59,6 +37,14 @@ export async function signupAction(
   _previousState: SignupFormState,
   formData: FormData,
 ): Promise<SignupFormState> {
+  if (process.env.ALLOW_PUBLIC_SIGNUP !== "true") {
+    return {
+      status: "error",
+      message: "O cadastro público está temporariamente desativado. Entre em contato com o administrador para receber acesso.",
+      fieldErrors: {},
+    };
+  }
+
   const fullName = normalizeRequiredText(formData.get("fullName"));
   const phone = normalizeOptionalText(formData.get("phone"));
   const email = normalizeRequiredText(formData.get("email"));
@@ -112,7 +98,7 @@ export async function signupAction(
     };
   }
 
-  const appOrigin = getAppOrigin();
+  const appOrigin = getCanonicalAppOrigin();
   if (!appOrigin) {
     return {
       status: "error",

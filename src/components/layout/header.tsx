@@ -5,143 +5,104 @@ import type { JSX } from "react";
 import { Building2, LogOut, Menu, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState, useSyncExternalStore } from "react";
+import { useState } from "react";
 
 import { logoutAction } from "@/app/(app)/actions";
 import { NAVIGATION_GROUPS } from "@/lib/navigation";
-import { getNavCompact, getNavCompactServer, subscribeNavCompact } from "@/lib/ui/nav-preference-store";
 
 type HeaderProps = {
   userName: string;
   userEmail: string;
 };
 
-const NAV_ITEMS = NAVIGATION_GROUPS.flatMap((group) => group.items);
-
 function initialsOf(name: string): string {
   const parts = name.trim().split(/\s+/).filter(Boolean);
   if (parts.length === 0) return "RC";
-  const first = parts[0]?.[0] ?? "";
-  const last = parts.length > 1 ? (parts[parts.length - 1]?.[0] ?? "") : (parts[0]?.[1] ?? "");
-  return `${first}${last}`.toUpperCase();
+  return `${parts[0]?.[0] ?? "R"}${parts.length > 1 ? parts[parts.length - 1]?.[0] ?? "C" : parts[0]?.[1] ?? "C"}`.toUpperCase();
 }
 
 export function Header({ userName, userEmail }: HeaderProps): JSX.Element {
   const pathname = usePathname();
-  const compact = useSyncExternalStore(subscribeNavCompact, getNavCompact, getNavCompactServer);
   const [menuOpen, setMenuOpen] = useState(false);
-  const isActiveHref = (href: string): boolean => pathname === href || pathname.startsWith(`${href}/`);
+  const isActive = (href: string): boolean => pathname === href || pathname.startsWith(`${href}/`);
 
-  return (
-    <header className="sticky top-0 z-30 bg-navy text-white shadow-[0_1px_0_rgba(255,255,255,0.08)]">
-      <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex h-12 items-center justify-between gap-4 border-b border-white/10">
-          <Link href="/dashboard" className="flex items-center gap-2.5" aria-label="RentControl — Dashboard">
-            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-accent text-accent-foreground">
-              <Building2 className="h-[18px] w-[18px]" aria-hidden="true" />
-            </span>
-            <span className="text-sm font-semibold tracking-tight">RentControl</span>
-          </Link>
-
-          <div className="flex items-center gap-2">
-            <button
-              type="button"
-              className="flex h-10 w-10 items-center justify-center rounded-lg text-white/80 transition-colors hover:bg-white/10 hover:text-white md:hidden"
-              aria-label={menuOpen ? "Fechar menu" : "Abrir menu"}
-              aria-expanded={menuOpen}
-              aria-controls="menu-mobile"
-              onClick={() => setMenuOpen((open) => !open)}
-            >
-              {menuOpen ? <X className="h-5 w-5" aria-hidden="true" /> : <Menu className="h-5 w-5" aria-hidden="true" />}
-            </button>
-            <span
-              className="flex h-8 w-8 items-center justify-center rounded-full border border-accent/50 bg-white/10 text-[11px] font-semibold"
-              title={`${userName} — ${userEmail}`}
-            >
-              {initialsOf(userName)}
-            </span>
-            <form action={logoutAction}>
-              <button
-                type="submit"
-                className="flex h-8 w-8 items-center justify-center rounded-lg text-white/70 transition-colors hover:bg-white/10 hover:text-white"
-                aria-label="Sair"
-                title="Sair"
-              >
-                <LogOut className="h-4 w-4" aria-hidden="true" />
-              </button>
-            </form>
-          </div>
-        </div>
-
-        <nav aria-label="Navegação principal" className="-mx-1 hidden overflow-x-auto px-1 md:block">
-          <ul className="flex w-max items-center gap-1 py-2">
-            {NAV_ITEMS.map((item) => {
+  const navigation = (
+    <nav aria-label="Navegação principal" className="space-y-6">
+      {NAVIGATION_GROUPS.map((group) => (
+        <div key={group.title}>
+          <p className="px-3 pb-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-slate-400">{group.title}</p>
+          <ul className="space-y-1">
+            {group.items.map((item) => {
               const Icon = item.icon;
-              const isActive = pathname === item.href || pathname.startsWith(`${item.href}/`);
+              const active = isActive(item.href);
               return (
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    aria-current={isActive ? "page" : undefined}
-                    aria-label={item.label}
-                    title={compact ? item.label : undefined}
-                    className={`flex items-center rounded-lg py-2 text-sm font-medium transition-colors ${
-                      compact ? "justify-center px-2.5" : "gap-2 px-3"
-                    } ${
-                      isActive
-                        ? "bg-white/10 text-white shadow-[inset_0_-2px_0_0_var(--accent)]"
-                        : "text-white/70 hover:bg-white/10 hover:text-white"
+                    aria-current={active ? "page" : undefined}
+                    onClick={() => setMenuOpen(false)}
+                    className={`group flex min-h-10 items-center gap-3 rounded-lg px-3 text-[13px] font-medium transition-colors ${
+                      active
+                        ? "bg-slate-900 text-white"
+                        : "text-slate-600 hover:bg-slate-100 hover:text-slate-950"
                     }`}
                   >
-                    <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
-                    {!compact ? <span className="whitespace-nowrap">{item.label}</span> : null}
+                    <Icon className={`h-[17px] w-[17px] shrink-0 ${active ? "text-white" : "text-slate-400 group-hover:text-slate-700"}`} aria-hidden="true" />
+                    <span>{item.label}</span>
                   </Link>
                 </li>
               );
             })}
           </ul>
-        </nav>
-      </div>
+        </div>
+      ))}
+    </nav>
+  );
 
-      {menuOpen ? (
-        <nav
-          id="menu-mobile"
-          aria-label="Menu principal"
-          className="max-h-[calc(100dvh-3rem)] overflow-y-auto border-t border-white/10 bg-navy px-4 pb-6 pt-3 md:hidden"
-        >
-          {NAVIGATION_GROUPS.map((group) => (
-            <div key={group.title} className="mb-3">
-              <p className="px-3 pb-1 text-[11px] font-semibold uppercase tracking-wider text-white/45">{group.title}</p>
-              <ul className="space-y-0.5">
-                {group.items.map((item) => {
-                  const Icon = item.icon;
-                  const active = isActiveHref(item.href);
-                  return (
-                    <li key={item.href}>
-                      <Link
-                        href={item.href}
-                        onClick={() => setMenuOpen(false)}
-                        aria-current={active ? "page" : undefined}
-                        className={`flex min-h-11 items-center gap-3 rounded-lg px-3 text-[15px] font-medium ${
-                          active ? "bg-white/10 text-white shadow-[inset_3px_0_0_0_var(--accent)]" : "text-white/75 active:bg-white/10"
-                        }`}
-                      >
-                        <Icon className="h-5 w-5 shrink-0" aria-hidden="true" />
-                        {item.label}
-                      </Link>
-                    </li>
-                  );
-                })}
-              </ul>
+  return (
+    <>
+      <aside className="fixed inset-y-0 left-0 z-40 hidden w-[248px] flex-col border-r border-slate-200 bg-white lg:flex">
+        <div className="flex h-[68px] items-center gap-3 border-b border-slate-100 px-6">
+          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-slate-950 text-white">
+            <Building2 className="h-[18px] w-[18px]" aria-hidden="true" />
+          </span>
+          <span className="text-[15px] font-semibold tracking-tight text-slate-950">RentControl</span>
+        </div>
+        <div className="min-h-0 flex-1 overflow-y-auto px-4 py-6">{navigation}</div>
+        <div className="border-t border-slate-100 p-4">
+          <div className="flex items-center gap-3 rounded-xl px-2 py-2">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-slate-100 text-xs font-semibold text-slate-700">{initialsOf(userName)}</span>
+            <div className="min-w-0 flex-1">
+              <p className="truncate text-xs font-semibold text-slate-900">{userName}</p>
+              <p className="truncate text-[11px] text-slate-500">{userEmail}</p>
             </div>
-          ))}
-          <form action={logoutAction} className="border-t border-white/10 pt-3">
-            <button type="submit" className="flex min-h-11 w-full items-center gap-3 rounded-lg px-3 text-[15px] font-medium text-white/75 active:bg-white/10">
-              <LogOut className="h-5 w-5" aria-hidden="true" /> Sair
-            </button>
-          </form>
-        </nav>
-      ) : null}
-    </header>
+            <form action={logoutAction}>
+              <button type="submit" className="flex h-8 w-8 items-center justify-center rounded-lg text-slate-400 transition hover:bg-slate-100 hover:text-slate-900" aria-label="Sair" title="Sair">
+                <LogOut className="h-4 w-4" aria-hidden="true" />
+              </button>
+            </form>
+          </div>
+        </div>
+      </aside>
+
+      <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur lg:hidden">
+        <div className="flex h-14 items-center justify-between px-4">
+          <Link href="/dashboard" className="flex items-center gap-2.5" aria-label="RentControl — Dashboard">
+            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-slate-950 text-white"><Building2 className="h-4 w-4" aria-hidden="true" /></span>
+            <span className="text-sm font-semibold tracking-tight text-slate-950">RentControl</span>
+          </Link>
+          <button type="button" className="flex h-9 w-9 items-center justify-center rounded-lg text-slate-600 hover:bg-slate-100" aria-label={menuOpen ? "Fechar menu" : "Abrir menu"} aria-expanded={menuOpen} aria-controls="menu-mobile" onClick={() => setMenuOpen((open) => !open)}>
+            {menuOpen ? <X className="h-5 w-5" aria-hidden="true" /> : <Menu className="h-5 w-5" aria-hidden="true" />}
+          </button>
+        </div>
+        {menuOpen ? <div id="menu-mobile" className="max-h-[calc(100dvh-3.5rem)] overflow-y-auto border-t border-slate-100 bg-white px-4 py-5">
+          {navigation}
+          <div className="mt-6 flex items-center justify-between border-t border-slate-100 pt-4">
+            <div className="min-w-0"><p className="truncate text-xs font-semibold text-slate-900">{userName}</p><p className="truncate text-[11px] text-slate-500">{userEmail}</p></div>
+            <form action={logoutAction}><button type="submit" className="btn btn-secondary btn-sm"><LogOut className="h-4 w-4" /> Sair</button></form>
+          </div>
+        </div> : null}
+      </header>
+    </>
   );
 }

@@ -1,4 +1,4 @@
-﻿import { createServerClient } from "@supabase/ssr";
+import { createServerClient } from "@supabase/ssr";
 import { NextResponse } from "next/server";
 
 import type { NextRequest } from "next/server";
@@ -75,6 +75,25 @@ export async function proxy(request: NextRequest): Promise<NextResponse> {
 
   if (isPublicAuthFlowRoute(pathname)) {
     return supabaseResponse;
+  }
+
+  // Disabled profiles must not retain access through an existing authenticated session.
+  if (user) {
+    const { data: profile, error: profileError } = await supabase
+      .from("profiles")
+      .select("is_active")
+      .eq("id", user.id)
+      .maybeSingle();
+
+    if (profileError || !profile || profile.is_active !== true) {
+      await supabase.auth.signOut();
+      const loginUrl = request.nextUrl.clone();
+      loginUrl.pathname = "/login";
+      loginUrl.search = profile?.is_active === false ? "?mensagem=conta-desativada" : "?mensagem=perfil-indisponivel";
+      const redirectResponse = NextResponse.redirect(loginUrl);
+      copyCookies(supabaseResponse, redirectResponse);
+      return redirectResponse;
+    }
   }
 
   if (!user && isPublicRoute(pathname)) {
