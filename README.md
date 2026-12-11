@@ -2,7 +2,7 @@
 
 Aplicação web para gestão de aluguéis construída com Next.js (App Router), React, TypeScript e Tailwind CSS, com autenticação e dados via Supabase.
 
-A interface segue a identidade **Executive Premium**: navy `#070F18`, dourado `#81663B` e superfícies claras `#F9F9F9`, com contraste AA. A navegação é **horizontal, no header**.
+A interface segue a identidade **Atelier Premium Light**: superfícies em papel aquecido, tinta verde-grafite e detalhes em latão envelhecido, com navegação lateral no desktop e menu responsivo no celular. O padrão visual e as regras de preservação estão documentados em `skills/RENTCONTROL-DESIGN-ENGINEER.md`.
 
 ## Pré-requisitos
 
@@ -105,7 +105,7 @@ A aplicação não executa SQL remoto, não reaplica migrations e não alterou s
 - `src/app/` — rotas e layouts (App Router), incluindo os grupos `(app)` e `(auth)`
 - `src/app/(app)/` — dashboard e módulos protegidos (imóveis, proprietários, inquilinos, contratos, cobranças, pagamentos, receitas, despesas, relatórios e configurações)
 - `src/app/(auth)/` — cadastro, login, recuperação/redefinição de senha, termos e privacidade
-- `src/app/globals.css` — tema global e tokens de estilo (Executive Premium)
+- `src/app/globals.css` — tema global e tokens de estilo (Atelier Premium Light)
 - `src/components/layout/` — shell da aplicação (`app-shell.tsx` e `header.tsx`, com a navegação horizontal)
 - `src/components/domain/` — componentes compartilhados dos cadastros (ex.: cabeçalho e badge de status)
 - `src/lib/navigation.ts` — definição dos grupos e itens de navegação

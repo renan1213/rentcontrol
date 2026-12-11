@@ -9,14 +9,14 @@ type AppShellProps = {
 
 export function AppShell({ children, userName, userEmail }: AppShellProps): React.JSX.Element {
   return (
-    <div className="min-h-screen bg-[#f6f8fb] text-slate-900 lg:pl-[248px]">
+    <div className="rc-app-shell min-h-screen text-slate-900 lg:pl-[264px]">
       <a href="#conteudo" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-lg focus:bg-slate-950 focus:px-3 focus:py-2 focus:text-sm focus:font-semibold focus:text-white">
         Pular para o conteúdo
       </a>
       <Header userName={userName} userEmail={userEmail} />
       <ResponsiveTables />
-      <main id="conteudo" className="min-w-0 px-4 py-5 sm:px-6 sm:py-7 lg:px-9 lg:py-8">
-        <div className="mx-auto w-full max-w-[1480px]">{children}</div>
+      <main id="conteudo" className="rc-main min-w-0 px-4 py-5 sm:px-6 sm:py-7 lg:px-10 lg:py-9">
+        <div className="rc-main-inner mx-auto w-full max-w-[1460px]">{children}</div>
       </main>
     </div>
   );
