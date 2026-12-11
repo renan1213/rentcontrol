@@ -35,13 +35,13 @@ export default async function RentBookPage({ params }: Props): Promise<JSX.Eleme
     <main className="rent-book-screen min-h-screen bg-slate-100 p-4 sm:p-8">
       <div className="document-toolbar mx-auto mb-5 flex max-w-[210mm] items-center justify-between gap-3">
         <div>
-          <p className="text-sm font-semibold text-slate-900">Capa do carnê</p>
-          <p className="mt-0.5 text-xs text-slate-500">Modelo de identificação em uma única folha.</p>
+          <p className="text-sm font-semibold text-slate-900">Recibo de aluguel</p>
+          <p className="mt-0.5 text-xs text-slate-500">Capa de identificação da locação — uma folha.</p>
         </div>
         <PrintButton />
       </div>
 
-      <article className="document-page rent-book-cover" aria-label="Capa do carnê de aluguel">
+      <article className="document-page rent-book-cover" aria-label="Recibo de aluguel">
         <h1>RECIBO DE ALUGUEL</h1>
 
         <div className="rent-book-cover__body">
@@ -54,11 +54,10 @@ export default async function RentBookPage({ params }: Props): Promise<JSX.Eleme
           <Image
             className="rent-book-cover__house"
             src="/images/rent-cover-house.gif"
-            alt=""
+            alt="Ilustração de uma casa"
             width={660}
             height={880}
             unoptimized
-            aria-hidden="true"
           />
         </div>
       </article>
