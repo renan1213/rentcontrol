@@ -146,6 +146,8 @@
   }
   .document-toolbar { display: none !important; }
   .rent-book-screen > .document-page {
+    break-before: auto !important;
+    page-break-before: auto !important;
     box-sizing: border-box !important;
     width: 210mm !important;
     max-width: 210mm !important;

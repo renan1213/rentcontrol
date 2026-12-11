@@ -128,6 +128,19 @@ export default async function RentBookPage({ params }: Props): Promise<JSX.Eleme
       </div>
 
 
+      <section className="document-page rent-book-front-cover" aria-label="Capa do carnê">
+        <div className="rent-cover-identity">
+          <p className="rent-cover-label">CARNÊ DE ALUGUEL</p>
+          <h2>{tenant.full_name}</h2>
+          <div className="rent-cover-details">
+            <div>
+              <span>ENDEREÇO</span>
+              <strong>{address}</strong>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {sheets.map((sheet, index) => (
         <section className="document-page receipt-sheet" key={index} aria-label={`Folha de recibos ${index + 1}`}>
           {sheet.map((period) => (
