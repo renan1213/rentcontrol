@@ -31,203 +31,121 @@
 .document-page .signature-line:nth-child(3) { grid-column: 1 / -1; width: 48%; justify-self: center; }
 .document-page .signature-line small { font-size: 9.5pt; color: #333; }
 
-/* ---------- Carnê ---------- */
-.receipt-sheet { display: grid; grid-template-rows: 1fr 1fr; gap: 10mm; font-family: Arial, Helvetica, sans-serif; font-size: 10pt; line-height: 1.35; }
-.receipt { border: 1.2px solid #2f6f99; border-radius: 2mm; display: grid; grid-template-columns: 36% 64%; min-height: 108mm; break-inside: avoid; overflow: hidden; }
-.receipt .stub, .receipt .main { padding: 6mm 5mm; }
-.receipt .stub { border-right: 1.2px dashed #2f6f99; background: #f3f8fb; }
-.receipt p { margin: 0 0 3mm; text-align: left; }
-.receipt .label { margin: 0; font-size: 7.5pt; letter-spacing: .06em; text-transform: uppercase; color: #2f6f99; font-weight: 700; }
-.receipt .strong { font-weight: 700; }
-.receipt small { font-size: 8pt; color: #444; }
-.receipt .signature { margin-top: 8mm; }
-.receipt .main { position: relative; padding-right: 30mm; }
-.receipt .main header { display: flex; align-items: baseline; justify-content: space-between; border-bottom: 1.2px solid #2f6f99; padding-bottom: 2mm; margin-bottom: 4mm; }
-.receipt h2 { margin: 0; font-size: 12pt; letter-spacing: .08em; color: #1d4d6e; }
-.receipt .parcela { font-size: 8.5pt; color: #444; }
-.receipt .amount-box { display: flex; align-items: baseline; gap: 4mm; border: 1.2px solid #2f6f99; border-radius: 1.5mm; padding: 2mm 3mm; margin-bottom: 4mm; width: fit-content; }
-.receipt .amount-box span { font-size: 7.5pt; font-weight: 700; color: #2f6f99; letter-spacing: .06em; }
-.receipt .amount-box strong { font-size: 13pt; }
-.receipt .meta { display: flex; gap: 12mm; margin-bottom: 3mm; }
-.receipt-house { position: absolute; right: 5mm; top: 38%; width: 22mm; height: auto; opacity: .75; }
-
-/* ---------- Carnê anual compacto: uma capa + 12 recibos em 6 folhas ---------- */
+/* ---------- Carnê (modelo azul, 2 recibos grandes por folha A4 + capa) ---------- */
 .rent-book-screen { background: #f1f2f4; }
 
-/* Capa: somente nome do inquilino e endereço do imóvel. */
+/* Capa profissional */
 .rent-book-front-cover {
-  box-sizing: border-box; display: flex; align-items: center; justify-content: center;
-  width: 190mm; height: 277mm; min-height: 277mm; margin: 0 auto 24px;
-  padding: 18mm; border: 0; background: #fff; box-shadow: 0 1px 5px rgba(0,0,0,.08);
-  color: #172b3a; font-family: Arial, Helvetica, sans-serif;
+  box-sizing: border-box; width: 210mm; height: 297mm; min-height: 297mm; margin: 0 auto 24px;
+  padding: 12mm; border: 0; background: #fff; box-shadow: 0 1px 5px rgba(0,0,0,.08);
+  color: #17384f; font-family: Arial, Helvetica, sans-serif;
 }
-.rent-cover-identity {
-  width: 100%; padding: 12mm 10mm;
-  border-top: 1px solid #dce3e8; border-bottom: 1px solid #dce3e8;
-}
-.rent-cover-label { margin: 0 0 5mm; color: #788691; font-size: 8pt; font-weight: 700; letter-spacing: .15em; }
-.rent-cover-identity h2 {
-  margin: 0 0 12mm; color: #172b3a; font-size: 21pt; font-weight: 700;
-  line-height: 1.25; overflow-wrap: anywhere;
-}
-.rent-cover-details { display: grid; gap: 3mm; }
-.rent-cover-details div { display: grid; gap: 2mm; }
-.rent-cover-details span { color: #788691; font-size: 8pt; font-weight: 700; letter-spacing: .14em; }
-.rent-cover-details strong { color: #273844; font-size: 13pt; font-weight: 600; line-height: 1.4; overflow-wrap: anywhere; }
+.cover-frame { box-sizing: border-box; position: relative; width: 100%; height: 100%; border: 2.4px solid #2f6f99; padding: 3mm; }
+.cover-frame::before { content: ""; position: absolute; inset: 3mm; border: .8px solid #2f6f99; pointer-events: none; }
+.cover-inner { box-sizing: border-box; position: relative; height: 100%; padding: 8mm 10mm; }
 
-/* Duas vias horizontais e mais estreitas em cada folha A4. */
+.cover-band { position: relative; height: 44mm; border-radius: 3mm; overflow: hidden; background: #1d4d6e; color: #fff; text-align: center; }
+.cover-band .cover-wave { position: absolute; inset: 0; width: 100%; height: 100%; }
+.cover-band .cover-band-text { position: relative; padding-top: 6mm; }
+.cover-band .cover-kicker { display: block; font-size: 13pt; letter-spacing: .5em; font-weight: 400; margin-bottom: 1mm; padding-left: .5em; }
+.cover-band .cover-title { display: block; font-size: 40pt; letter-spacing: .12em; font-weight: 700; line-height: 1.1; padding-left: .12em; }
+.cover-band .cover-sub { display: block; margin-top: 3mm; font-size: 11pt; letter-spacing: .22em; font-weight: 400; text-transform: uppercase; }
+
+.cover-art { display: flex; align-items: center; justify-content: center; gap: 6mm; margin: 7mm 0 6mm; }
+.cover-art .cover-rule { flex: 1 1 auto; height: 0; border-top: 1.2px solid #2f6f99; }
+.cover-art .cover-house-circle { flex: 0 0 auto; display: flex; align-items: center; justify-content: center; }
+.cover-house { width: 30mm; height: 40mm; object-fit: contain; }
+
+.cover-card { border: 1.4px solid #2f6f99; border-radius: 3mm; overflow: hidden; }
+.cover-card .cover-row { padding: 3.2mm 6mm; border-bottom: 1px solid #c5d8e4; }
+.cover-card .cover-row:last-child { border-bottom: 0; }
+.cover-card .cover-row .cl { display: block; margin-bottom: 1mm; color: #2f6f99; font-size: 9pt; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+.cover-card .cover-row .cv { display: block; color: #111; font-size: 15pt; font-weight: 700; line-height: 1.25; overflow-wrap: anywhere; }
+.cover-card .cover-row .cv.cv-name { font-size: 20pt; }
+.cover-card .cover-row .cv.cv-addr { font-size: 13pt; font-weight: 600; }
+.cover-card .cover-split { display: flex; padding: 0; }
+.cover-card .cover-split > div { flex: 1 1 0; padding: 3.2mm 6mm; }
+.cover-card .cover-split > div + div { border-left: 1px solid #c5d8e4; }
+.cover-card .cover-split .cl { display: block; margin-bottom: 1mm; color: #2f6f99; font-size: 9pt; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+.cover-card .cover-split .cv { display: block; color: #111; font-size: 15pt; font-weight: 700; }
+
+.cover-months-title { margin: 6mm 0 2.5mm; color: #2f6f99; font-size: 9pt; font-weight: 700; letter-spacing: .2em; text-align: center; text-transform: uppercase; }
+.cover-months { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2.5mm; }
+.cover-months .cm { box-sizing: border-box; border: 1px solid #2f6f99; border-radius: 1.5mm; padding: 1.8mm 2mm; text-align: center; }
+.cover-months .cm b { display: block; color: #1d4d6e; font-size: 9pt; letter-spacing: .08em; }
+.cover-months .cm span { display: block; color: #444; font-size: 8.5pt; margin-top: .5mm; }
+
+.cover-note { position: absolute; left: 10mm; right: 10mm; bottom: 7mm; margin: 0; padding-top: 3mm; border-top: 1px solid #2f6f99; color: #44596a; font-size: 8.5pt; line-height: 1.4; text-align: center; }
+
+/* Folha com 2 recibos */
 .receipt-sheet {
   box-sizing: border-box; display: flex; flex-direction: column; align-items: center;
-  justify-content: space-between; gap: 8mm; width: 190mm; height: 277mm;
-  min-height: 277mm; margin: 0 auto 24px; padding: 20mm 0; background: #fff;
+  justify-content: space-evenly; width: 210mm; height: 297mm; min-height: 297mm;
+  margin: 0 auto 24px; padding: 10mm; background: #fff;
   font-family: Arial, Helvetica, sans-serif;
 }
 .receipt {
-  box-sizing: border-box; display: grid; grid-template-columns: 36% 64%;
-  width: 176mm; height: 76mm; min-height: 76mm; flex: 0 0 76mm;
-  margin: 0 auto; border: 1.2px solid #3c82a8; border-radius: 0; overflow: hidden;
-  color: #111; background: #fff; font-family: Arial, Helvetica, sans-serif;
-  font-size: 8.5pt; font-style: italic; font-weight: 700; line-height: 1.25; break-inside: avoid;
+  box-sizing: border-box; display: grid; grid-template-columns: 33% 67%;
+  width: 190mm; height: 134mm; flex: 0 0 134mm;
+  border: 1.4px solid #2f6f99; border-radius: 3mm; overflow: hidden;
+  background: #fff; color: #222; font-size: 11.5pt; line-height: 1.35; break-inside: avoid;
 }
-.receipt .stub, .receipt .main {
-  position: relative; box-sizing: border-box; min-width: 0; padding: 3mm 2.5mm; background: #fff;
-}
-.receipt .stub { border-right: 1.2px solid #3c82a8; }
-.receipt .receipt-stub-line {
-  margin: 0 0 2.5mm; color: #111; font-size: 8.5pt; font-style: italic;
-  font-weight: 800; line-height: 1.25; overflow-wrap: anywhere;
-}
-.receipt .receipt-stub-value { font-size: 7.8pt; }
-.receipt .receipt-stub-value small { font-size: 7pt; font-weight: 700; }
-.receipt .receipt-signature { margin-top: 3mm; white-space: nowrap; }
-.receipt .main { padding: 2.5mm; padding-right: 22mm; }
-.receipt .main h2 {
-  margin: 0 0 3mm; color: #111; font-family: Arial, Helvetica, sans-serif;
-  font-size: 9pt; font-style: italic; font-weight: 800; letter-spacing: 0; text-align: center;
-}
-.receipt .main p {
-  margin: 0 0 2.5mm; color: #111; font-size: 8.5pt; font-style: italic;
-  font-weight: 800; line-height: 1.25; text-align: left; overflow-wrap: anywhere;
-}
-.receipt .receipt-main-name-row { display: flex; align-items: baseline; justify-content: space-between; gap: 2mm; }
-.receipt .receipt-main-name-row p { flex: 1 1 auto; min-width: 0; font-size: 8pt; }
-.receipt .receipt-main-name-row strong {
-  flex: 0 0 auto; font-size: 7.8pt; font-style: italic; font-weight: 800; white-space: nowrap;
-}
-.receipt .main .receipt-main-address { margin-bottom: 3mm; }
-.receipt .main .receipt-main-date { margin-top: 3mm; }
-.receipt .main .receipt-main-signature { margin-top: 1mm; white-space: nowrap; }
-.receipt-house {
-  position: absolute; right: 2.5mm; top: 39%; width: 17mm; height: 22mm;
-  object-fit: contain; opacity: .78;
-}
+.receipt .label { display: block; margin: 0 0 1mm; color: #2f6f99; font-size: 9pt; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.receipt .strong { font-weight: 700; }
 
-/* Impressão corrigida: cada seção ocupa exatamente uma página A4, sem overflow. */
-@page {
-  size: A4 portrait;
-  margin: 0;
-}
+/* Canhoto (esquerda) */
+.receipt .stub { box-sizing: border-box; padding: 8mm 6mm; border-right: 1.4px dashed #2f6f99; }
+.receipt .stub .field { margin: 0 0 5mm; }
+.receipt .stub .field p { margin: 0; font-size: 11.5pt; }
+.receipt .stub .field .name { font-size: 13pt; font-weight: 700; line-height: 1.3; }
+.receipt .stub .field small { font-size: 10pt; color: #333; }
+.receipt .stub .stub-sign { margin-top: 6mm; display: flex; align-items: flex-end; gap: 2mm; font-size: 11.5pt; }
+.receipt .stub .stub-sign i { flex: 1; border-bottom: 1.2px solid #222; height: 1em; }
+
+/* Recibo (direita) */
+.receipt .main { box-sizing: border-box; padding: 6mm 7mm 6mm; display: flex; flex-direction: column; min-width: 0; }
+.receipt .receipt-head { display: flex; align-items: baseline; justify-content: space-between; border-bottom: 1.4px solid #2f6f99; padding-bottom: 2mm; margin-bottom: 4.5mm; }
+.receipt .main h2 { margin: 0; color: #2b5a7a; font-size: 18pt; font-weight: 500; letter-spacing: .06em; }
+.receipt .parcela { font-size: 10.5pt; color: #444; }
+.receipt .main-body { flex: 1 1 auto; display: flex; gap: 6mm; min-height: 0; }
+.receipt .main-left { flex: 1 1 auto; min-width: 0; }
+.receipt .amount-box { display: flex; align-items: baseline; gap: 5mm; width: fit-content; padding: 2mm 5mm; margin-bottom: 4.5mm; border: 1.4px solid #2f6f99; border-radius: 2.5mm; }
+.receipt .amount-box span { color: #2f6f99; font-size: 9.5pt; font-weight: 700; letter-spacing: .08em; }
+.receipt .amount-box strong { font-size: 17pt; }
+.receipt .text { margin: 0 0 4.5mm; font-size: 12pt; line-height: 1.4; text-align: left; }
+.receipt .meta { display: flex; gap: 12mm; margin-bottom: 4.5mm; }
+.receipt .meta p { margin: 0; font-size: 12pt; }
+.receipt .city-date { margin: 0; font-size: 12pt; }
+.receipt .sign { margin-top: 5mm; }
+.receipt .sign p { margin: 0 0 6mm; font-size: 12pt; }
+.receipt .sign i { display: block; border-bottom: 1.2px solid #222; height: 1px; }
+
+/* Moldura da casinha (direita) */
+.receipt .house-frame { flex: 0 0 32mm; align-self: center; border-top: 1.2px solid #2f6f99; border-bottom: 1.2px solid #2f6f99; padding: 3mm 0; display: flex; justify-content: center; }
+.receipt-house { width: 26mm; height: 34mm; object-fit: contain; opacity: .8; }
+
+/* Impressão: cada seção ocupa exatamente uma página A4 */
+@page { size: A4 portrait; margin: 0; }
 @media print {
-  html, body {
-    width: 210mm !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    background: #fff !important;
-    -webkit-print-color-adjust: exact !important;
-    print-color-adjust: exact !important;
-  }
-  .rent-book-screen {
-    display: block !important;
-    width: 210mm !important;
-    min-height: 0 !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    background: #fff !important;
-  }
+  html, body { width: 210mm !important; margin: 0 !important; padding: 0 !important; background: #fff !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+  .rent-book-screen { display: block !important; width: 210mm !important; min-height: 0 !important; margin: 0 !important; padding: 0 !important; background: #fff !important; }
   .document-toolbar { display: none !important; }
   .rent-book-screen > .document-page {
-    break-before: auto !important;
-    page-break-before: auto !important;
-    box-sizing: border-box !important;
-    width: 210mm !important;
-    max-width: 210mm !important;
-    height: 297mm !important;
-    min-height: 297mm !important;
-    max-height: 297mm !important;
-    margin: 0 !important;
-    padding: 10mm !important;
-    border: 0 !important;
-    border-radius: 0 !important;
-    box-shadow: none !important;
-    overflow: hidden !important;
-    break-inside: avoid !important;
+    box-sizing: border-box !important; width: 210mm !important; max-width: 210mm !important;
+    height: 297mm !important; min-height: 297mm !important; max-height: 297mm !important;
+    margin: 0 !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important;
+    overflow: hidden !important; break-inside: avoid !important; break-before: auto !important; page-break-before: auto !important;
   }
-  .rent-book-front-cover {
-    display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    break-after: page !important;
-    page-break-after: always !important;
-  }
-  .receipt-sheet {
-    display: flex !important;
-    flex-direction: column !important;
-    align-items: center !important;
-    justify-content: space-between !important;
-    gap: 8mm !important;
-    padding: 18mm 0 !important;
-  }
-  .receipt-sheet:not(:last-child) {
-    break-after: page !important;
-    page-break-after: always !important;
-  }
-  .receipt-sheet:last-child {
-    break-after: auto !important;
-    page-break-after: auto !important;
-  }
-  .receipt {
-    box-sizing: border-box !important;
-    width: 176mm !important;
-    max-width: 176mm !important;
-    height: 76mm !important;
-    min-height: 76mm !important;
-    max-height: 76mm !important;
-    flex: 0 0 76mm !important;
-    margin: 0 auto !important;
-    break-inside: avoid !important;
-    page-break-inside: avoid !important;
-  }
-}
+  .rent-book-front-cover { padding: 12mm !important; break-after: page !important; page-break-after: always !important; }
+  .receipt-sheet { padding: 10mm !important; }
+  .receipt-sheet:not(:last-child) { break-after: page !important; page-break-after: always !important; }
+  .receipt-sheet:last-child { break-after: auto !important; page-break-after: auto !important; }
+  .receipt { width: 190mm !important; max-width: 190mm !important; height: 134mm !important; min-height: 134mm !important; max-height: 134mm !important; flex: 0 0 134mm !important; break-inside: avoid !important; page-break-inside: avoid !important; }
 
-
-/* Carnê: evita duas quebras consecutivas entre a capa e a primeira folha de recibos.
-   A quebra é controlada pelo break-after da capa/folha anterior. */
-@media print {
-  .rent-book-screen > .document-page + .document-page {
-    break-before: auto !important;
-    page-break-before: auto !important;
-  }
-}
-
-
-/* Ao imprimir o carnê, não imprimir a navegação do aplicativo.
-   O cabeçalho/menu do AppShell estava gerando a folha vazia antes da capa. */
-@media print {
+  /* Não imprimir a navegação do aplicativo (evita folha vazia antes da capa) */
   body:has(.rent-book-screen) header,
   body:has(.rent-book-screen) aside,
-  body:has(.rent-book-screen) a[href="#conteudo"] {
-    display: none !important;
-  }
-
-  body:has(.rent-book-screen) #conteudo {
-    margin: 0 !important;
-    padding: 0 !important;
-  }
-
-  body:has(.rent-book-screen) #conteudo > div {
-    width: 210mm !important;
-    max-width: 210mm !important;
-    margin: 0 !important;
-    padding: 0 !important;
-  }
+  body:has(.rent-book-screen) a[href="#conteudo"] { display: none !important; }
+  body:has(.rent-book-screen) #conteudo { margin: 0 !important; padding: 0 !important; }
+  body:has(.rent-book-screen) #conteudo > div { width: 210mm !important; max-width: 210mm !important; margin: 0 !important; padding: 0 !important; }
 }

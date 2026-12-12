@@ -37,39 +37,67 @@ type ReceiptProps = {
   due: string;
   city: string;
   year: string;
+  parcel: string;
 };
 
-function Receipt({ name, address, amount, amountWords, month, due, city, year }: ReceiptProps): JSX.Element {
+function Receipt({ name, address, amount, amountWords, month, due, city, year, parcel }: ReceiptProps): JSX.Element {
+  const monthName = month.split(" / ")[0];
   return (
     <article className="receipt" aria-label={`Recibo de aluguel: ${month}`}>
       <section className="stub">
-        <p className="receipt-stub-line">RECEBI DE: {name}</p>
-        <p className="receipt-stub-line receipt-stub-value">VALOR: {amountWords} <small>({amount})</small></p>
-        <p className="receipt-stub-line">END: {address}</p>
-        <p className="receipt-stub-line">NO MÊS DE: {month.split(" / ")[0]}</p>
-        <p className="receipt-stub-line">VENCIDO EM: {due}</p>
-        <p className="receipt-stub-line receipt-signature">ASS: __________________________</p>
+        <div className="field">
+          <span className="label">Recebi de</span>
+          <p className="name">{name}</p>
+        </div>
+        <div className="field">
+          <span className="label">Valor</span>
+          <p>{amount} <small>({amountWords})</small></p>
+        </div>
+        <div className="field">
+          <span className="label">Endereço</span>
+          <p>{address}</p>
+        </div>
+        <div className="field">
+          <span className="label">Mês / Vencimento</span>
+          <p>{monthName} / {year} · {due}</p>
+        </div>
+        <div className="stub-sign">Ass: <i /></div>
       </section>
 
       <section className="main">
-        <h2>RECIBO DE ALUGUEL</h2>
-        <div className="receipt-main-name-row">
-          <p>{name}</p>
-          <strong>VALOR R$: {amount.replace(/^R\$\s*/, "")}</strong>
+        <div className="receipt-head">
+          <h2>RECIBO DE ALUGUEL</h2>
+          <span className="parcela">Parcela {parcel}</span>
         </div>
-        <p className="receipt-main-address">{address}</p>
-        <p>MÊS: {month.split(" / ")[0]}</p>
-        <p>VENCIMENTO: {due}</p>
-        <p className="receipt-main-date">{city.toUpperCase()} ____ de __________________ de {year}</p>
-        <p className="receipt-main-signature">ASS: __________________________________________</p>
-        <Image
-          src="/images/rent-house.gif"
-          alt=""
-          width={220}
-          height={220}
-          unoptimized
-          className="receipt-house"
-        />
+        <div className="main-body">
+          <div className="main-left">
+            <div className="amount-box">
+              <span>VALOR</span>
+              <strong>{amount}</strong>
+            </div>
+            <p className="text">
+              Recebi de <b>{name}</b> a quantia de <b>{amountWords}</b>, referente ao aluguel do imóvel situado na {address}.
+            </p>
+            <div className="meta">
+              <div>
+                <span className="label">Mês de referência</span>
+                <p>{monthName} / {year}</p>
+              </div>
+              <div>
+                <span className="label">Vencimento</span>
+                <p>{due}</p>
+              </div>
+            </div>
+            <p className="city-date">{city}, ____ de ____________________ de {year}.</p>
+            <div className="sign">
+              <p>Assinatura:</p>
+              <i />
+            </div>
+          </div>
+          <div className="house-frame">
+            <Image src="/images/rent-house.gif" alt="" width={220} height={220} unoptimized className="receipt-house" />
+          </div>
+        </div>
       </section>
     </article>
   );
@@ -129,14 +157,65 @@ export default async function RentBookPage({ params }: Props): Promise<JSX.Eleme
 
 
       <section className="document-page rent-book-front-cover" aria-label="Capa do carnê">
-        <div className="rent-cover-identity">
-          <p className="rent-cover-label">CARNÊ DE ALUGUEL</p>
-          <h2>{tenant.full_name}</h2>
-          <div className="rent-cover-details">
-            <div>
-              <span>ENDEREÇO</span>
-              <strong>{address}</strong>
+        <div className="cover-frame">
+          <div className="cover-inner">
+            <div className="cover-band">
+              <svg className="cover-wave" viewBox="0 0 400 100" preserveAspectRatio="none" aria-hidden="true">
+                <defs>
+                  <pattern id="cover-guilloche" width="40" height="20" patternUnits="userSpaceOnUse">
+                    <path d="M0 10 Q10 0 20 10 T40 10" fill="none" stroke="#ffffff" strokeOpacity=".16" strokeWidth=".8" />
+                    <path d="M0 10 Q10 20 20 10 T40 10" fill="none" stroke="#ffffff" strokeOpacity=".16" strokeWidth=".8" />
+                  </pattern>
+                </defs>
+                <rect width="400" height="100" fill="url(#cover-guilloche)" />
+              </svg>
+              <div className="cover-band-text">
+                <span className="cover-kicker">CARNÊ DE</span>
+                <span className="cover-title">ALUGUEL</span>
+                <span className="cover-sub">Controle de pagamentos · {bookletYear}</span>
+              </div>
             </div>
+
+            <div className="cover-art" aria-hidden="true">
+              <span className="cover-rule" />
+              <div className="cover-house-circle">
+                <Image src="/images/rent-cover-house.gif" alt="" width={220} height={290} unoptimized className="cover-house" />
+              </div>
+              <span className="cover-rule" />
+            </div>
+
+            <div className="cover-card">
+              <div className="cover-row">
+                <span className="cl">Locatário</span>
+                <span className="cv cv-name">{tenant.full_name}</span>
+              </div>
+              <div className="cover-row">
+                <span className="cl">Imóvel</span>
+                <span className="cv cv-addr">{address}</span>
+              </div>
+              <div className="cover-row cover-split">
+                <div>
+                  <span className="cl">Valor mensal</span>
+                  <span className="cv">{amount}</span>
+                </div>
+                <div>
+                  <span className="cl">Vencimento</span>
+                  <span className="cv">Todo dia {String(contract.due_day).padStart(2, "0")}</span>
+                </div>
+              </div>
+            </div>
+
+            <p className="cover-months-title">Parcelas · Janeiro a Dezembro de {bookletYear}</p>
+            <div className="cover-months">
+              {periods.map((period, index) => (
+                <div className="cm" key={period.month}>
+                  <b>{String(index + 1).padStart(2, "0")} · {period.month.split(" / ")[0].slice(0, 3)}</b>
+                  <span>{period.due}</span>
+                </div>
+              ))}
+            </div>
+
+            <p className="cover-note">Guarde este carnê. Cada recibo só tem validade com a assinatura de quem recebeu o aluguel.</p>
           </div>
         </div>
       </section>
@@ -146,10 +225,11 @@ export default async function RentBookPage({ params }: Props): Promise<JSX.Eleme
           {sheet.map((period) => (
             <Receipt
               key={period.month}
+              parcel={`${String(periods.indexOf(period) + 1).padStart(2, "0")}/${periods.length}`}
               name={tenant.full_name.toUpperCase()}
-              address={address.toUpperCase()}
+              address={address}
               amount={amount}
-              amountWords={amountWords.toUpperCase()}
+              amountWords={amountWords}
               month={period.month}
               due={period.due}
               year={period.year}
